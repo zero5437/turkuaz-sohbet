@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TURKUAZ FM — Sesli &amp; Kameralı Sohbet ve Okey Platformu</title>
+  <meta name="description" content="Turkuaz FM mobil uyumlu sesli ve kameralı sohbet odaları, canlı okey salonu ve üye topluluğu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261126_5" />
+</head>
+<body>
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- INCOMING FRIEND REQUESTS FLOATING BAR -->
+  <div id="friend-requests-dock" class="friend-requests-dock hidden"></div>
+
+  <!-- INCOMING PRIVATE MESSAGE ALERT POPUP -->
+  <div id="pm-alert-dock" class="pm-alert-dock hidden"></div>
+
+  <!-- ==================== 0. PROFESSIONAL MAIN LANDING PAGE (ANA SAYFA & GİRİŞ / KAYIT PORTALI) ==================== -->
+  <div id="landing-screen" class="landing-screen">
+    <!-- Ambient Background Effects -->
+    <div class="lp-ambient-bg">
+      <div class="lp-glow lp-glow-1"></div>
+      <div class="lp-glow lp-glow-2"></div>
+      <div class="lp-glow lp-glow-3"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="lp-navbar">
+      <div class="lp-nav-container">
+        <div class="lp-brand">
+          <div class="lp-logo-badge">☕</div>
+          <div>
+            <span class="lp-brand-title">TURKUAZ <em>FM</em></span>
+            <span class="lp-brand-sub">Sesli Sohbet, Canlı Okey & 7/24 Radyo Platformu</span>
+          </div>
+        </div>
+
+        <nav class="lp-nav-links">
+          <a href="#lp-hero">Ana Sayfa</a>
+          <a href="#lp-rooms-sec">Canlı Odalar (<span id="lp-nav-room-count">5</span>)</a>
+          <a href="#lp-features-sec">Canlı Okey & Radyo</a>
+          <a href="#lp-members-sec">Aktif Üyeler (<span id="lp-nav-user-count">30</span>)</a>
+          <a href="#lp-rules-sec">Güvenlik & Kurallar</a>
+        </nav>
+
+        <div class="lp-nav-right">
+          <div class="lp-online-pill">
+            <span class="lp-pulse-dot"></span>
+            <span><strong id="lp-live-online-num">30</strong> Kişi Şu An Sohbette</span>
+          </div>
+          <button type="button" class="lp-top-login-btn" onclick="switchLandingAuthTab('login')">
+            🔑 Üye Girişi
+          </button>
+          <button type="button" class="lp-top-reg-btn" onclick="switchLandingAuthTab('register')">
+            ✨ Ücretsiz Kayıt Ol
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Landing Content -->
+    <div class="lp-scroll-container">
+      <!-- HERO SECTION: LEFT INTRO + RIGHT 3-TAB AUTH CARD -->
+      <section id="lp-hero" class="lp-hero-section">
+        <div class="lp-hero-left">
+          <div class="lp-hero-tag">
+            <span>🎙️ Türkiye'nin En Samimi Sesli, Kameralı Sohbet & Canlı Okey Ailesi</span>
+          </div>
+
+          <h1 class="lp-hero-heading">
+            Gerçek Dostluklar, <span>Sesli & Kameralı Sohbet</span>, Canlı Okey ve 7/24 Müzik Burada!
+          </h1>
+
+          <p class="lp-hero-desc">
+            <strong>TURKUAZ FM</strong> ile kurulum gerektirmeden tarayıcınızdan veya cep telefonunuzdan anında sesli ve görüntülü sohbet odalarına katılın, 4 kişilik <strong>Canlı Okey</strong> masalarında taş dizin, <strong>TURKUAZ FM</strong> canlı radyo yayınlarını dinleyin ve kendi <strong>Sosyal Profil Duvarınızda</strong> fotoğraf ve yazılar paylaşın.
+          </p>
+
+          <!-- 4 Key Highlight Pills -->
+          <div class="lp-hero-highlights">
+            <div class="lp-hl-item">
+              <span class="lp-hl-icon">🎥</span>
+              <div>
+                <strong>HD Ses & Kamera</strong>
+                <span>Kesintisiz WebRTC canlı yayın</span>
+              </div>
+            </div>
+            <div class="lp-hl-item">
+              <span class="lp-hl-icon">🎲</span>
+              <div>
+                <strong>Canlı Okey Salonu</strong>
+                <span>106 taş, 4 kişilik yeşil çuha masa</span>
+              </div>
+            </div>
+            <div class="lp-hl-item">
+              <span class="lp-hl-icon">📻</span>
+              <div>
+                <strong>7/24 TURKUAZ FM</strong>
+                <span>6 radyo kanalı & canlı istek hattı</span>
+              </div>
+            </div>
+            <div class="lp-hl-item">
+              <span class="lp-hl-icon">📱</span>
+              <div>
+                <strong>Üye Profil Duvarı</strong>
+                <span>Fotoğraf, durum, beğeni ve yorum</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Admin / Demo Test Bar -->
+          <div class="lp-quick-test-box">
+            <div class="lp-qt-title">⚡ Hızlı Yönetici & Tek Tıkla Giriş Kısayolları:</div>
+            <div class="lp-qt-btns">
+              <button type="button" onclick="quickFillAndLogin('ZERO', '123')">
+                👑 Admin Yönetici Girişi (ZERO / Şifre: 123)
+              </button>
+              <button type="button" onclick="quickFillAndLogin('Burak', '123')">
+                🎧 DJ Girişi (Burak / Şifre: 123)
+              </button>
+              <button type="button" onclick="quickFillAndLogin('Ebru', '123')">
+                💜 VIP Üye Girişi (Ebru / Şifre: 123)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 2-TAB AUTHENTICATION CARD (ÜYE GİRİŞİ | ÜYE KAYDI) -->
+        <div class="lp-auth-card">
+          <div class="lp-auth-tabs">
+            <button type="button" class="lp-auth-tab active" data-ltab="login" onclick="switchLandingAuthTab('login')">
+              🔑 Üye Girişi
+            </button>
+            <button type="button" class="lp-auth-tab" data-ltab="register" onclick="switchLandingAuthTab('register')">
+              ✨ Üye Kaydı Ol
+            </button>
+          </div>
+
+          <!-- Error / Success Alert inside Auth Card -->
+          <div id="lp-auth-alert" class="lp-auth-alert hidden"></div>
+
+          <!-- TAB 1: MEMBER LOGIN FORM (Kullanıcı Adı ve Şifre) -->
+          <form id="lp-form-login" class="lp-auth-form active" onsubmit="handleLandingMemberLogin(event)">
+            <div class="lp-form-header">
+              <h3>🔑 Kayıtlı Üye & Yetkili Girişi</h3>
+              <p>Kullanıcı adınız (rumuz) ve şifrenizle giriş yapın.</p>
+            </div>
+
+            <label>Kullanıcı Adı (Rumuz):</label>
+            <div class="lp-input-group">
+              <span>👤</span>
+              <input type="text" id="lp-login-username" placeholder="Örn: ZERO, Ebru, Burak..." required />
+            </div>
+
+            <label>Şifreniz:</label>
+            <div class="lp-input-group">
+              <span>🔒</span>
+              <input type="password" id="lp-login-password" placeholder="Şifrenizi girin (Varsayılan: 123)" required />
+            </div>
+
+            <label>Giriş Yapılacak Sohbet Odası:</label>
+            <select id="lp-login-room" class="lp-select"></select>
+
+            <button type="submit" class="lp-submit-btn login-btn">
+              🔑 Üye Olarak Sohbete Bağlan →
+            </button>
+
+            <div class="lp-form-footer">
+              <span>Henüz hesabınız yok mu?</span>
+              <button type="button" onclick="switchLandingAuthTab('register')">✨ Hemen Ücretsiz Kayıt Olun</button>
+            </div>
+          </form>
+
+          <!-- TAB 2: MEMBER REGISTRATION FORM (Yeni Üye Kaydı) -->
+          <form id="lp-form-register" class="lp-auth-form" onsubmit="handleLandingMemberRegister(event)">
+            <div class="lp-form-header">
+              <h3>✨ Yeni Üye Kaydı Oluştur</h3>
+              <p>Kendi profil duvarınızı açmak, yıldız rütbesi almak ve sınırsız yazışmak için kayıt olun.</p>
+            </div>
+
+            <div class="lp-row-2">
+              <div>
+                <label>Kullanıcı Adı (Rumuz):</label>
+                <input type="text" id="lp-reg-username" class="lp-plain-input" placeholder="Rumuz seçin..." required />
+              </div>
+              <div>
+                <label>Şifre Belirleyin:</label>
+                <input type="password" id="lp-reg-password" class="lp-plain-input" placeholder="En az 3 karakter" required />
+              </div>
+            </div>
+
+            <div class="lp-row-2">
+              <div>
+                <label>Cinsiyet:</label>
+                <select id="lp-reg-gender" class="lp-select">
+                  <option value="female">👩 Kadın</option>
+                  <option value="male">👨 Erkek</option>
+                </select>
+              </div>
+              <div>
+                <label>Şehir:</label>
+                <input type="text" id="lp-reg-city" class="lp-plain-input" placeholder="Örn: İstanbul, İzmir" value="İstanbul" />
+              </div>
+            </div>
+
+            <label>Kişisel Durum Yazısı:</label>
+            <input type="text" id="lp-reg-status" class="lp-plain-input" placeholder="Örn: ☕ Kahve & Müzik Keyfi..." />
+
+            <label>Profil Fotoğrafı Seçin veya Yükleyin:</label>
+            <div class="lp-avatar-picker-row">
+              <div class="lp-preset-avatars" id="lp-reg-avatar-presets">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" class="selected" onclick="selectRegPresetAvatar(this)" alt="" />
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" onclick="selectRegPresetAvatar(this)" alt="" />
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80" onclick="selectRegPresetAvatar(this)" alt="" />
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=120&auto=format&fit=crop&q=80" onclick="selectRegPresetAvatar(this)" alt="" />
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120&auto=format&fit=crop&q=80" onclick="selectRegPresetAvatar(this)" alt="" />
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80" onclick="selectRegPresetAvatar(this)" alt="" />
+              </div>
+              <label class="lp-upload-av-btn">
+                📷 Fotoğraf Yükle
+                <input type="file" accept="image/*" hidden onchange="handleRegAvatarFileUpload(event)" />
+              </label>
+            </div>
+            <input type="hidden" id="lp-reg-avatar-val" value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" />
+
+            <button type="submit" class="lp-submit-btn register-btn">
+              ✨ Kaydı Tamamla ve Sohbete Gir →
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LIVE CHAT ROOMS SHOWCASE -->
+      <section id="lp-rooms-sec" class="lp-section">
+        <div class="lp-sec-header">
+          <h2>🏠 Canlı Sohbet ve Yayın Odalarımız</h2>
+          <p>İstediğiniz odaya tıklayarak doğrudan o odada sohbete ve yayına bağlanabilirsiniz.</p>
+        </div>
+        <div id="lp-rooms-grid" class="lp-rooms-grid"></div>
+      </section>
+
+      <!-- SECTION 3: PLATFORM FEATURES SHOWCASE -->
+      <section id="lp-features-sec" class="lp-section">
+        <div class="lp-sec-header">
+          <h2>🌟 Neden TURKUAZ FM Sesli Sohbet ve Okey Platformu?</h2>
+          <p>Modern tasarım, yüksek ses/görüntü kalitesi ve zengin sosyal özellikler tek çatı altında.</p>
+        </div>
+        <div class="lp-features-grid">
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🎙️</div>
+            <h3>Sesli & Kameralı Canlı Odalar</h3>
+            <p>El kaldırarak söz alın, mikrofon sırasına geçin veya kameranızı açarak odadaki dostlarınızla yüz yüze HD kalitede sohbet edin.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🎲</div>
+            <h3>4 Kişilik Canlı Okey Salonu</h3>
+            <p>Sohbetten kopmadan odadaki arkadaşlarınızla veya hazır bot oyuncularla 106 taşlı gerçek Türk Okeyi oynayın, masada çay ve kahve ikram edin.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">📻</div>
+            <h3>7/24 TURKUAZ FM & İstek Hattı</h3>
+            <p>Türkçe Pop, Damar Arabesk, Slow Akustik, Club Remix ve Lounge kanallarını dinleyin; canlı yayındaki DJ'den sevdiklerinize şarkı armağan edin.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">📱</div>
+            <h3>Kişisel Profil & Sosyal Duvar</h3>
+            <p>Her kayıtlı üyemize özel kapak fotoğraflı profil sayfası! Duvarınızda fotoğraf ve yazılar paylaşın, arkadaşlarınızın gönderilerini beğenin ve yorumlayın.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">✪</div>
+            <h3>16 Yıldızlı Yetki & VIP Rütbeleri</h3>
+            <p>Root, Site Sahibi, Süper Admin, DJ, Operatör ve VIP rütbeleriyle özel kırmızı ve mor 16 yıldız dizilimi, oda moderasyonu ve yönetim paneli.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🎬</div>
+            <h3>Hareketli GIF, Emoji & Özel Arama</h3>
+            <p>Sohbetin altındaki hızlı GIF ve emoji barıyla duygularınızı paylaşın; dilediğiniz üyeyle birebir özel mesajlaşın veya özel sesli/görüntülü arayın.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACTIVE MEMBERS SHOWCASE -->
+      <section id="lp-members-sec" class="lp-section">
+        <div class="lp-sec-header">
+          <h2>👥 Şu An Aktif Olan Üyelerimiz ve Görevlilerimiz</h2>
+          <p>TURKUAZ FM ailesinde her an yeni insanlarla tanışın.</p>
+        </div>
+        <div id="lp-members-showcase" class="lp-members-showcase"></div>
+      </section>
+
+      <!-- SECTION 5: RULES & FOOTER -->
+      <footer id="lp-rules-sec" class="lp-footer">
+        <div class="lp-footer-grid">
+          <div>
+            <h4>☕ TURKUAZ FM</h4>
+            <p>TURKUAZ FM Sesli Sohbet ve Okey Platformu — Seviyeli arkadaşlık, canlı müzik ve eğlencenin buluşma noktası.</p>
+          </div>
+          <div>
+            <h4>🛡️ Güvenlik & Huzur Politikası</h4>
+            <p>Sitemizde küfür, hakaret, reklam ve rahatsız edici davranışlar otomatik filtre ve 7/24 görevli operatörlerimiz tarafından engellenmektedir.</p>
+          </div>
+          <div>
+            <h4>⚡ Hızlı Erişim</h4>
+            <div class="lp-footer-btns">
+              <button type="button" onclick="switchLandingAuthTab('login')">🔑 Üye Girişi</button>
+              <button type="button" onclick="switchLandingAuthTab('register')">✨ Üye Kaydı</button>
+            </div>
+          </div>
+        </div>
+        <div class="lp-copyright">
+          © 2026 TURKUAZ FM — TURKUAZ FM Sesli Sohbet ve Okey Platformu. Tüm Hakları Saklıdır.
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MAIN APP LAYOUT (1:1 WITH SCREENSHOT) -->
+  <div class="app-layout">
+    <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="left-sidebar">
+      <!-- Top 5 Navigation Icon Tabs -->
+      <nav class="sidebar-top-nav">
+        <button class="nav-icon-btn" data-tab="rooms" onclick="switchSidebarTab('rooms')" title="Odalar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+        </button>
+
+        <button class="nav-icon-btn active" data-tab="users" onclick="switchSidebarTab('users')" title="Kişiler">
+          <div class="icon-badge-wrap">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+            <span id="nav-site-badge" class="purple-pill-badge">0</span>
+          </div>
+        </button>
+
+        <button class="nav-icon-btn" data-tab="pm" onclick="switchSidebarTab('pm')" title="Özel Mesajlar">
+          <div class="icon-badge-wrap">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span id="pm-unread-badge" class="purple-pill-badge hidden">0</span>
+          </div>
+        </button>
+
+        <button class="nav-icon-btn" data-tab="calls" onclick="switchSidebarTab('calls')" title="Sesli & Kameralı Aramalar">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+          </svg>
+        </button>
+
+        <button class="nav-icon-btn" data-tab="settings" onclick="switchSidebarTab('settings')" title="Ayarlar & Yönetim Paneli">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- TAB 1: USERS LIST (Default Active - Matches Screenshot 1:1) -->
+      <div id="sidebar-panel-users" class="sidebar-panel active">
+        <!-- Search Box -->
+        <div class="user-search-wrap">
+          <div class="user-search-box">
+            <input type="text" id="user-search-input" placeholder="Oda kişilerinde ara..." oninput="renderUsersList()" />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#64748b" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3 Filter Sub-tabs: Oda (0) | Site (0) | Favorilerim -->
+        <div class="user-subtabs-wrap">
+          <div class="user-subtabs">
+            <button class="subtab-btn active" data-filter="room" onclick="setUserFilter('room')">
+              Oda (<span id="count-room">0</span>)
+            </button>
+            <button class="subtab-btn" data-filter="site" onclick="setUserFilter('site')">
+              Site (<span id="count-site">0</span>)
+            </button>
+            <button class="subtab-btn" data-filter="fav" onclick="setUserFilter('fav')">
+              🤝 Arkadaşlarım (<span id="count-friends">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable User Items -->
+        <div id="users-list-container" class="users-list-container"></div>
+      </div>
+
+      <!-- TAB 2: ROOMS LIST -->
+      <div id="sidebar-panel-rooms" class="sidebar-panel">
+        <div class="panel-section-header">
+          <span>🏠 Aktif Sohbet Odaları</span>
+          <button class="mini-action-btn admin-only-ui" onclick="openAdminModal('rooms')">+ Oda Aç</button>
+        </div>
+        <div id="rooms-list-container" class="rooms-list-container"></div>
+      </div>
+
+      <!-- TAB 3: PRIVATE MESSAGES -->
+      <div id="sidebar-panel-pm" class="sidebar-panel">
+        <div class="panel-section-header">
+          <span>💬 Özel Mesajlar (PM)</span>
+        </div>
+        <div id="pm-threads-container" class="pm-threads-container"></div>
+      </div>
+
+      <!-- TAB 4: CALLS (SESLİ & GÖRÜNTÜLÜ ARAMA) -->
+      <div id="sidebar-panel-calls" class="sidebar-panel">
+        <div class="panel-section-header">
+          <span>📞 Hızlı Sesli & Görüntülü Arama</span>
+        </div>
+        <div id="calls-list-container" class="calls-list-container"></div>
+      </div>
+
+      <!-- TAB 5: SETTINGS & QUICK ADMIN -->
+      <div id="sidebar-panel-settings" class="sidebar-panel">
+        <div class="panel-section-header">
+          <span>⚙️ Profil & Sistem Ayarları</span>
+        </div>
+        <div class="sidebar-settings-body">
+          <button class="open-admin-banner-btn admin-only-ui" onclick="openAdminModal('dashboard')">
+            👑 ADMİN YÖNETİM PANELİNİ AÇ
+          </button>
+
+          <div class="settings-card admin-only-ui">
+            <h4>Görünüm / Yetki Test Modu</h4>
+            <p class="settings-hint">Sistemi Yönetici veya Misafir (8sn kısıtlamalı) gözüyle test edin:</p>
+            <div class="quick-account-grid">
+              <button class="q-acc-btn" onclick="quickSwitchUser('preset', 'u-root')">👑 Yönetici (Root)</button>
+              <button class="q-acc-btn" onclick="quickSwitchUser('guest')">👤 Misafir (8sn Mod)</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h4>Kişisel Profilim</h4>
+            <label>Rumuz (Nick):</label>
+            <input type="text" id="self-nick-input" class="s-input" />
+            <label>Durum Yazısı:</label>
+            <input type="text" id="self-status-input" class="s-input" placeholder="Durum mesajınız..." />
+            <label>Profil Fotoğrafı URL:</label>
+            <input type="text" id="self-avatar-input" class="s-input" placeholder="https://..." />
+            <button class="s-save-btn" onclick="saveOwnProfile()">Profilimi Güncelle</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN CHAT AREA ==================== -->
+    <main class="main-chat-area">
+      <!-- TOP WHITE HEADER BAR -->
+      <header class="chat-top-header">
+        <button type="button" id="mobile-sidebar-toggle-btn" class="mobile-sidebar-toggle-btn" onclick="toggleMobileSidebar()" title="Kişiler &amp; Odalar">
+          ☰
+        </button>
+        <div class="header-room-info">
+          <h1 id="header-room-title">TURKUAZ FM ANA SALON</h1>
+          <p id="header-room-subtitle">🤍 TURKUAZ FM Sesli Sohbet ve Okey Platformu 🤍</p>
+        </div>
+
+        <!-- Center Dismissible Media Device Banner (Exact match with screenshot) -->
+        <div id="media-warning-banner" class="media-warning-banner">
+          <span id="media-warning-text">Medya aygıtlarınıza erişim sağlanamadı, kameranızın veya ses aygıtınızın başka programlarca kullanılmadığına emin olun</span>
+          <button class="banner-close-btn" onclick="dismissMediaBanner()" title="Kapat">×</button>
+        </div>
+
+        <!-- Right User / Root Profile & Quick Controls -->
+        <div class="header-right-controls">
+          <!-- Compact Header Radio Pill -->
+          <div class="header-radio-widget" style="display: none !important;">
+            <button type="button" id="header-radio-play-btn" class="hrw-play-btn" onclick="toggleRadioStream()" title="Canlı Radyo Oynat / Durdur">
+              ▶
+            </button>
+            <div class="hrw-info" onclick="toggleFloatingRadioPanel()" title="Radyo Player ve Kanalları Aç">
+              <div class="hrw-top">
+                <span class="hrw-eq" id="hrw-eq"><i></i><i></i><i></i></span>
+                <strong id="hrw-station-name">TURKUAZ FM CANLI</strong>
+              </div>
+              <span class="hrw-sub" id="hrw-status-sub">Müzik Dinle • Kanal Seç ▾</span>
+            </div>
+            <input
+              type="range"
+              id="header-radio-vol"
+              class="hrw-vol-slider"
+              min="0"
+              max="100"
+              value="80"
+              oninput="changeRadioVolume(this.value)"
+              title="Radyo Ses Seviyesi"
+            />
+          </div>
+
+          <button type="button" class="top-wall-direct-btn" onclick="openProfileWallModal()">
+            📱 PROFİL & DUVAR
+          </button>
+
+          <button type="button" class="top-okey-direct-btn" onclick="openOkeyModal()">
+            🎲 CANLI OKEY
+          </button>
+
+          <button type="button" class="top-clear-chat-btn staff-only-ui" onclick="clearRoomChat()" title="Oda Sohbet Yazışmalarını Temizle" style="display:none;background:#0f766e;color:#fff;border:1px solid #2dd4bf;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">
+            🧹 Sohbeti Temizle
+          </button>
+
+          <button type="button" class="top-admin-direct-btn admin-only-ui" onclick="openAdminModal('dashboard')">
+            👑 YÖNETİM PANELİ
+          </button>
+
+          <div class="current-user-pill" onclick="openAdminModal('dashboard')" title="Profil">
+            <div id="header-user-avatar" class="root-emblem-avatar">
+              <div class="root-emblem-inner">
+                <span class="crown-mini">👑</span>
+                <span class="root-emblem-text">ADMIN</span>
+              </div>
+            </div>
+            <div class="current-user-meta">
+              <strong id="header-user-name">Admin</strong>
+              <span id="header-user-role">Admin</span>
+            </div>
+          </div>
+
+          <!-- 3 Vertical Dots Menu -->
+          <div class="header-dropdown-wrap admin-only-ui">
+            <button class="header-icon-btn" onclick="toggleHeaderMenu(event)" title="Oda & Yönetici Menüsü">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
+              </svg>
+            </button>
+            <div id="header-dropdown-menu" class="header-dropdown-menu hidden">
+              <button onclick="openAdminModal('dashboard')">👑 Root Yönetim Paneli</button>
+              <button onclick="openAdminModal('design')">🎨 Arka Plan & Site Yazısı Değiştir</button>
+              <button onclick="openAdminModal('users')">⭐ Üye & Yıldız Rütbe Yönetimi</button>
+              <button onclick="clearRoomChat()">🧹 Oda Yazışmalarını Temizle</button>
+              <button onclick="toggleSimulatedSlowMode()">⏱️ Misafir 8sn Kısıtlama Testi Aç/Kapat</button>
+            </div>
+          </div>
+
+          <!-- Info / Yönetim Button -->
+          <button class="header-icon-btn admin-only-ui" onclick="openAdminModal('dashboard')" title="Site Bilgisi & Yönetim Paneli">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <circle cx="12" cy="8" r="1" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <!-- Return to Main Landing Page / Logout Button -->
+          <button class="top-logout-btn" onclick="showLandingScreen()" title="Ana Sayfaya Dön / Hesap Değiştir">
+            🚪 Ana Sayfa / Çıkış
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN CHAT CANVAS WITH BOSPHORUS NIGHT WALLPAPER & 3D PERSPECTIVE BRANDING -->
+      <div id="chat-canvas" class="chat-canvas">
+        <!-- Bosphorus Bridge Night Scenery + Perspective Neon Text Overlay -->
+        <div class="canvas-wallpaper-layer" id="canvas-wallpaper-layer">
+          <!-- Bridge Lights & Scenery SVG/CSS Illustration + Real Photo Blend -->
+          <div class="bridge-photo-bg" id="bridge-photo-bg"></div>
+
+          <!-- 3D Perspective Brand Overlay on the Bridge Span (Matches Screenshot 1:1) -->
+          <div class="bridge-perspective-brand" id="bridge-perspective-brand">
+            <div class="brand-main-domain" id="canvas-brand-domain">TURKUAZ FM</div>
+            <div class="brand-slogan-ribbon">
+              <span id="canvas-brand-slogan">TURKUAZ FM Sesli Sohbet ve Okey Platformu</span>
+            </div>
+            <div class="brand-subdomains" id="canvas-brand-subdomains">
+              SESLİ & KAMERALI SOHBET • CANLI OKEY • 7/24 CANLI RADYO
+            </div>
+            <div class="brand-radio-logo" onclick="toggleRadioStream()" title="Canlı Radyo Dinlemek İçin Tıklayın">
+              <div class="tek-fm-box">
+                <span id="canvas-radio-name">TURKUAZ FM</span>
+              </div>
+              <div class="tek-fm-mic-circle" id="tek-fm-mic-circle">
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="#111827">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20H8v2h8v-2h-3v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE CAMERA STREAMS FLOATING STAGE (Shows when user or room members turn on camera) -->
+        <div id="live-cameras-dock" class="live-cameras-dock hidden"></div>
+
+        <!-- SCROLLABLE CHAT MESSAGES STREAM -->
+        <div id="chat-messages-scroll" class="chat-messages-scroll">
+          <!-- System Join Pill (Centered) -->
+          <div class="sys-join-row">
+            <div class="sys-join-pill">
+              <span id="sys-join-room-text">TURKUAZ FM ANA SALON odasına giriş yaptın</span>
+              <span class="sys-time">22:03</span>
+            </div>
+          </div>
+
+          <!-- Dynamic User Messages Container -->
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+
+        <!-- ACTIVE REPLY PREVIEW BAR (When quoting a message like ~AyliN~ in screenshot) -->
+        <div id="reply-preview-bar" class="reply-preview-bar hidden">
+          <div class="reply-preview-content">
+            <span class="reply-icon">↩️</span>
+            <div>
+              <strong id="reply-target-user">-'MeCZuP.</strong>
+              <p id="reply-target-text">♪ .</p>
+            </div>
+          </div>
+          <button class="reply-cancel-btn" onclick="cancelReply()">×</button>
+        </div>
+
+        <!-- BOTTOM-LEFT ACTIVE MICROPHONE / SPEAKER CHIPS (••• Nujin, ••• Laya) -->
+        <div id="active-speakers-bar" class="active-speakers-bar"></div>
+      </div>
+
+      <!-- QUICK EMOJI & GIF STRIP DIRECTLY ABOVE BOTTOM INPUT BAR -->
+      <div class="chat-quick-emoji-gif-bar">
+        <div class="cq-left-tabs">
+          <button type="button" class="cq-tab-pill emoji" onclick="openEmojiGifPanel('emojis', event)">
+            😊 Emojiler
+          </button>
+          <button type="button" class="cq-tab-pill gif" onclick="openEmojiGifPanel('gifs', event)">
+            🎬 GIF'ler
+          </button>
+          <button type="button" class="cq-tab-pill ascii" onclick="openEmojiGifPanel('ascii', event)">
+            ✨ Şekilli Sözler
+          </button>
+        </div>
+
+        <div class="cq-fast-emojis">
+          <button type="button" onclick="insertEmoji('❤️')" title="Mesaja Ekle">❤️</button>
+          <button type="button" onclick="insertEmoji('🌸')" title="Mesaja Ekle">🌸</button>
+          <button type="button" onclick="insertEmoji('☕')" title="Mesaja Ekle">☕</button>
+          <button type="button" onclick="insertEmoji('🫖')" title="Mesaja Ekle">🫖</button>
+          <button type="button" onclick="insertEmoji('🌹')" title="Mesaja Ekle">🌹</button>
+          <button type="button" onclick="insertEmoji('🔥')" title="Mesaja Ekle">🔥</button>
+          <button type="button" onclick="insertEmoji('👏')" title="Mesaja Ekle">👏</button>
+          <button type="button" onclick="insertEmoji('😂')" title="Mesaja Ekle">😂</button>
+          <button type="button" onclick="insertEmoji('🥰')" title="Mesaja Ekle">🥰</button>
+          <button type="button" onclick="insertEmoji('😎')" title="Mesaja Ekle">😎</button>
+          <button type="button" onclick="insertEmoji('🙏')" title="Mesaja Ekle">🙏</button>
+          <button type="button" onclick="insertEmoji('🧿')" title="Mesaja Ekle">🧿</button>
+          <button type="button" onclick="insertEmoji('🎙️')" title="Mesaja Ekle">🎙️</button>
+          <button type="button" onclick="insertEmoji('🎧')" title="Mesaja Ekle">🎧</button>
+          <button type="button" onclick="insertEmoji('🎲')" title="Mesaja Ekle">🎲</button>
+          <button type="button" onclick="insertEmoji('👑')" title="Mesaja Ekle">👑</button>
+        </div>
+
+        <div class="cq-fast-gifs">
+          <button type="button" class="cq-gif-chip" onclick="sendAnimatedGifToChat('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJ2bW54Z3B5bm96Y3B4Z2x6eHBrb3B5eW14eW56eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3nbxypT20Ulmo/giphy.gif', '☕ Afiyet Olsun Kahve Keyfi')">
+            🎬 Kahve GIF
+          </button>
+          <button type="button" class="cq-gif-chip" onclick="sendAnimatedGifToChat('https://media.giphy.com/media/g9582DNuQppxC/giphy.gif', '🥂 Şerefe & Keyifli Sohbetler!')">
+            🎬 Alkış/Kutlama GIF
+          </button>
+          <button type="button" class="cq-gif-chip" onclick="sendAnimatedGifToChat('https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif', '❤️ Sevgi & Kalp')">
+            🎬 Kalp GIF
+          </button>
+          <button type="button" class="cq-gif-chip" onclick="sendAnimatedGifToChat('https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif', '💃🕺 İyi Yayınlar DJ!')">
+            🎬 Dans GIF
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTTOM INPUT & MEDIA CONTROLS BAR -->
+      <footer class="chat-bottom-bar">
+        <!-- Emoji & GIF & Text Art Picker Button -->
+        <div class="emoji-picker-wrap">
+          <button class="bottom-emoji-btn" onclick="toggleEmojiPopover(event)" title="Emoji & Hareketli GIF Paneli">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/>
+              <line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/>
+            </svg>
+          </button>
+
+          <!-- Popover 3-Tab Emoji, Animated GIF & SesliChat Ascii Art Menu -->
+          <div id="emoji-popover" class="emoji-popover hidden">
+            <div class="ep-tabs-header">
+              <button type="button" class="ep-tab-btn active" data-eptab="emojis" onclick="switchEmojiGifTab('emojis')">
+                😊 Emojiler
+              </button>
+              <button type="button" class="ep-tab-btn" data-eptab="gifs" onclick="switchEmojiGifTab('gifs')">
+                🎬 Hareketli GIF'ler
+              </button>
+              <button type="button" class="ep-tab-btn" data-eptab="ascii" onclick="switchEmojiGifTab('ascii')">
+                ✨ Şekilli Sözler
+              </button>
+            </div>
+
+            <!-- TAB 1: 300+ EMOJIS WITH CATEGORIES -->
+            <div id="ep-panel-emojis" class="ep-panel active">
+              <div class="gif-cat-pills" id="emoji-cat-pills">
+                <button type="button" class="gif-cat-btn active" data-ecat="all" onclick="setEmojiCategory('all')">🔥 Tümü (300+)</button>
+                <button type="button" class="gif-cat-btn" data-ecat="yuzler" onclick="setEmojiCategory('yuzler')">😀 Yüzler</button>
+                <button type="button" class="gif-cat-btn" data-ecat="kalp" onclick="setEmojiCategory('kalp')">❤️ Kalp & Aşk</button>
+                <button type="button" class="gif-cat-btn" data-ecat="ikram" onclick="setEmojiCategory('ikram')">☕ Kahve & İkram</button>
+                <button type="button" class="gif-cat-btn" data-ecat="cicek" onclick="setEmojiCategory('cicek')">🌹 Çiçek & Doğa</button>
+                <button type="button" class="gif-cat-btn" data-ecat="muzik" onclick="setEmojiCategory('muzik')">🎙️ Müzik & Parti</button>
+                <button type="button" class="gif-cat-btn" data-ecat="oyun" onclick="setEmojiCategory('oyun')">🎲 Okey & Oyun</button>
+                <button type="button" class="gif-cat-btn" data-ecat="jest" onclick="setEmojiCategory('jest')">👋 El & Jest</button>
+                <button type="button" class="gif-cat-btn" data-ecat="sembol" onclick="setEmojiCategory('sembol')">👑 Semboller</button>
+              </div>
+              <div id="emoji-gallery-grid" class="emoji-grid-large"></div>
+            </div>
+
+            <!-- TAB 2: 60+ ANIMATED GIFS -->
+            <div id="ep-panel-gifs" class="ep-panel">
+              <div class="gif-search-bar">
+                <input
+                  type="text"
+                  id="gif-search-input"
+                  placeholder="60+ Hareketli GIF içinde ara (Örn: kahve, çay, alkış, kalp, dans, gül, okey, komik)..."
+                  oninput="renderGifGallery()"
+                />
+              </div>
+              <div class="gif-cat-pills">
+                <button type="button" class="gif-cat-btn active" data-gcat="all" onclick="setGifCategory('all')">🔥 Tümü (60+)</button>
+                <button type="button" class="gif-cat-btn" data-gcat="kahve" onclick="setGifCategory('kahve')">☕ Kahve & Çay</button>
+                <button type="button" class="gif-cat-btn" data-gcat="sevgi" onclick="setGifCategory('sevgi')">❤️ Kalp & Gül</button>
+                <button type="button" class="gif-cat-btn" data-gcat="dans" onclick="setGifCategory('dans')">💃 Dans & DJ</button>
+                <button type="button" class="gif-cat-btn" data-gcat="alkis" onclick="setGifCategory('alkis')">👏 Alkış & Kral</button>
+                <button type="button" class="gif-cat-btn" data-gcat="komik" onclick="setGifCategory('komik')">😂 Komik & Tepki</button>
+                <button type="button" class="gif-cat-btn" data-gcat="selam" onclick="setGifCategory('selam')">👋 Selam & Gece</button>
+                <button type="button" class="gif-cat-btn" data-gcat="okey" onclick="setGifCategory('okey')">🎲 Okey & Zafer</button>
+              </div>
+              <div id="gif-gallery-grid" class="gif-gallery-grid"></div>
+              <div class="gif-custom-url-row">
+                <input type="text" id="custom-gif-url-input" placeholder="Özel GIF linki yapıştır (.gif / giphy)..." />
+                <button type="button" onclick="sendCustomGifUrl()">GIF Gönder</button>
+              </div>
+            </div>
+
+            <!-- TAB 3: ASCII & STYLED TEXTS (24+ ŞEKİLLİ YAZI) -->
+            <div id="ep-panel-ascii" class="ep-panel">
+              <div class="emoji-section-title">Hazır Şekilli Sohbet Yazıları (Tıkla Mesaja Ekle)</div>
+              <div class="ascii-list" style="max-height:260px;overflow-y:auto;">
+                <button type="button" onclick="insertEmoji('🤍 TURKUAZ FM\'ye Hoşgeldiniz Keyifli Sohbetler 🤍')">🤍 TURKUAZ FM'ye Hoşgeldiniz 🤍</button>
+                <button type="button" onclick="insertEmoji('♪   ♫   ♬  ... Bir tutku... ☕')">♪ ♫ ♬ ... Bir tutku... ☕</button>
+                <button type="button" onclick="insertEmoji('❤️🌸 ♫ •*¨*•.¸¸☆*･ﾟ🐬🌙')">❤️🌸 ♫ •*¨*•.¸¸☆*･ﾟ🐬🌙</button>
+                <button type="button" onclick="insertEmoji('🎙️ TURKUAZ FM DJ İyi Yayınlar Dileriz 👏🔥')">🎙️ TURKUAZ FM DJ İyi Yayınlar 👏🔥</button>
+                <button type="button" onclick="insertEmoji('☕ Kahveler Benden, Sohbet Sizden Afiyet Olsun 🌹')">☕ Kahveler Benden, Sohbet Sizden 🌹</button>
+                <button type="button" onclick="insertEmoji('🫖 Taze Demli Çaylar Geldi, Buyurun Dostlar 🫖')">🫖 Taze Demli Çaylar Geldi Buyurun 🫖</button>
+                <button type="button" onclick="insertEmoji('🎲 Canlı Okey Masamıza 4. Aranıyor Buyurun! 🏆')">🎲 Okey Masamıza 4. Aranıyor! 🏆</button>
+                <button type="button" onclick="insertEmoji('🌙✨ Huzurlu Geceler TURKUAZ FM Ailesi ✨🌙')">🌙✨ Huzurlu Geceler TURKUAZ FM ✨🌙</button>
+                <button type="button" onclick="insertEmoji('🌹•*¨*•.¸¸☆ Hoşgeldiniz Sefalar Getirdiniz ☆¸¸.•*¨*•🌹')">🌹 Hoşgeldiniz Sefalar Getirdiniz 🌹</button>
+                <button type="button" onclick="insertEmoji('👑 Kalitenin ve Dostluğun Tek Adresi: TURKUAZ FM 👑')">👑 Kalitenin Tek Adresi: TURKUAZ FM 👑</button>
+                <button type="button" onclick="insertEmoji('🎧🎶 Bu Şarkı Tüm TURKUAZ FM Ailesine Gelsin 🎶🎧')">🎧 Bu Şarkı Tüm Odaya Gelsin 🎶</button>
+                <button type="button" onclick="insertEmoji('🧿 Maşallah Ortam Çok Güzel, Muhabbetiniz Bol Olsun 🧿')">🧿 Muhabbetiniz Bol Olsun 🧿</button>
+                <button type="button" onclick="insertEmoji('🔥👏 Alkışlar Canlı Yayındaki DJ\'imize Gelsin 👏🔥')">🔥 Alkışlar DJ'imize Gelsin 👏</button>
+                <button type="button" onclick="insertEmoji('🌸✨ Gönlü Güzel İnsanlara Selam Olsun ✨🌸')">🌸 Gönlü Güzel İnsanlara Selam Olsun 🌸</button>
+                <button type="button" onclick="insertEmoji('☕🍫 Bir Fincan Kahvenin 40 Yıl Hatırı Vardır 🍫☕')">☕ Bir Fincan Kahvenin 40 Yıl Hatırı Vardır ☕</button>
+                <button type="button" onclick="insertEmoji('🎲🏆 Okey Atanlara Tebrikler, Elinize Sağlık! 🏆🎲')">🎲 Okey Atanlara Tebrikler! 🏆</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick GIF Button right next to Emoji Button -->
+        <button type="button" class="bottom-gif-trigger-btn" onclick="openEmojiGifPanel('gifs', event)" title="Hareketli GIF Gönder">
+          GIF
+        </button>
+
+        <!-- Center Rounded Message Input + Send Button -->
+        <form id="chat-input-form" class="chat-input-form" onsubmit="handleChatSubmit(event)">
+          <input
+            type="text"
+            id="chat-message-input"
+            placeholder="Mesajınızı yazın... (Enter ile gönder)"
+            autocomplete="off"
+          />
+          <button type="submit" id="chat-send-btn" class="chat-send-btn" title="Mesajı Gönder" aria-label="Gönder">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Gönder</span>
+          </button>
+        </form>
+
+        <!-- Right 4 Circular Media Buttons (Paperclip, Mic/Broadcast, Camera, Speaker/Radio) -->
+        <div class="bottom-media-actions">
+          <!-- 1. Attachment / Sticker & Image -->
+          <button type="button" class="round-media-btn" onclick="triggerAttachmentModal()" title="Resim veya Çıkartma Gönder">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+
+          <!-- 2. Microphone / Söz Al (Broadcast Voice) -->
+          <button type="button" id="btn-toggle-mic" class="round-media-btn" onclick="toggleSelfMicrophone()" title="Mikrofon Al / Canlı Ses Yayını">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+            </svg>
+          </button>
+
+          <!-- 3. Camera / Kamera Aç -->
+          <button type="button" id="btn-toggle-cam" class="round-media-btn" onclick="toggleSelfCamera()" title="Kamera Aç / Görüntülü Sohbet">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </button>
+
+          <!-- 4. Speaker / TEK FM Radio & Room Audio -->
+          <button type="button" id="btn-toggle-audio" class="round-media-btn" onclick="toggleRadioStream()" title="Oda Sesi & TEK FM Canlı Radyo Aç/Kapat">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== USER CONTEXT MENU POPOVER (Click on any user in sidebar) ==================== -->
+  <div id="user-context-menu" class="user-context-menu hidden">
+    <div class="ucm-header">
+      <img id="ucm-avatar" src="" alt="" />
+      <div>
+        <strong id="ucm-name">Kullanıcı</strong>
+        <span id="ucm-role">VIP</span>
+        <div id="ucm-level-badge" class="ucm-level-badge">🏅 Seviye 1 • 0 / 300 Puan</div>
+      </div>
+      <button class="ucm-close" onclick="closeUserContextMenu()">×</button>
+    </div>
+    <div class="ucm-actions">
+      <button id="ucm-wall-btn" class="ucm-wall-highlight-btn ucm-friend-only-btn" onclick="ctxViewProfileWall()">
+        <span class="ucm-btn-title">👤 Profilini & Duvarını Gör (Yazı / Resim)</span>
+        <span class="ucm-friend-note">Arkadaş olanlar kullanabilir</span>
+      </button>
+      <button class="ucm-friend-only-btn" onclick="ctxSendPM()">
+        <span class="ucm-btn-title">💬 Özel Mesaj Gönder</span>
+        <span class="ucm-friend-note">Arkadaş olanlar kullanabilir</span>
+      </button>
+      <button class="ucm-friend-only-btn" onclick="ctxStartCall('video')">
+        <span class="ucm-btn-title">📹 Kameralı Özel Arama</span>
+        <span class="ucm-friend-note">Arkadaş olanlar kullanabilir</span>
+      </button>
+      <button class="ucm-friend-only-btn" onclick="ctxStartCall('audio')">
+        <span class="ucm-btn-title">📞 Sesli Özel Arama</span>
+        <span class="ucm-friend-note">Arkadaş olanlar kullanabilir</span>
+      </button>
+      <button class="ucm-friend-only-btn" onclick="ctxViewCam()">
+        <span class="ucm-btn-title">👁️ Kamerasını / Yayınını İzle</span>
+        <span class="ucm-friend-note">Arkadaş olanlar kullanabilir</span>
+      </button>
+      <button id="ucm-friend-toggle-btn" onclick="ctxToggleFav()">🤝 Arkadaş Ekle / Çıkar</button>
+      <button id="ucm-block-toggle-btn" onclick="ctxToggleBlock()" style="color:#dc2626;font-weight:700;">🚫 Kullanıcıyı Engelle</button>
+      <div id="ucm-mod-section" class="hidden">
+        <div class="ucm-divider">👑 Yönetici & Operatör İşlemleri</div>
+        <button onclick="ctxModAction('give_mic')">🎙️ Mikrofona Al (Söz Ver)</button>
+        <button onclick="ctxModAction('take_mic')">🔇 Mikrofondan İndir</button>
+        <button onclick="ctxModAction('toggle_cam')">📷 Kamera Durumu Değiştir</button>
+        <button onclick="ctxModAction('mute_chat')">🚫 Yazışmasını Sustur / Aç</button>
+        <div class="ucm-rank-row">
+          <select id="ucm-rank-select">
+            <option value="root">Admin (👑)</option>
+            <option value="owner">Site Sahibi (👑)</option>
+            <option value="superadmin">Süper Admin (👑)</option>
+            <option value="dj">DJ / Yayıncı (🎙️)</option>
+            <option value="operator">Operatör (💎)</option>
+            <option value="vip">VIP (⭐⭐⭐)</option>
+            <option value="member">Üye (★)</option>
+            <option value="guest">Misafir</option>
+          </select>
+          <button onclick="ctxChangeRank()">Yetki Ver</button>
+        </div>
+        <div class="ucm-danger-row">
+          <button class="btn-kick" onclick="ctxModAction('kick')">👢 Odadan At</button>
+          <button class="btn-ban" onclick="ctxModAction('ban')">⛔ IP Banla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVATE MESSAGE & VIDEO CALL FLOATING MODAL ==================== -->
+  <div id="pm-modal" class="floating-pm-modal hidden">
+    <div class="pm-modal-header">
+      <div class="pm-target-info">
+        <img id="pm-target-avatar" src="" alt="" />
+        <div>
+          <strong id="pm-target-name">Kullanıcı</strong>
+          <span id="pm-target-status">Çevrimiçi</span>
+        </div>
+      </div>
+      <div class="pm-header-btns">
+        <button type="button" onclick="startPrivateCallFromPM('audio')" title="Sesli Ara">📞</button>
+        <button type="button" onclick="startPrivateCallFromPM('video')" title="Kameralı Ara">📹</button>
+        <button type="button" id="pm-minimize-btn" onclick="toggleMinimizePMModal()" title="Simge Durumuna Küçült">—</button>
+        <button type="button" onclick="closePMModal()" title="Kapat">×</button>
+      </div>
+    </div>
+    <div id="pm-call-stage" class="pm-call-stage hidden">
+      <div class="pm-video-grid">
+        <div class="pm-video-box">
+          <video id="pm-remote-video" autoplay playsinline muted></video>
+          <span class="v-label" id="pm-remote-label">Karşı Taraf</span>
+        </div>
+        <div class="pm-video-box self">
+          <video id="pm-local-video" autoplay playsinline muted></video>
+          <span class="v-label">Sen (Kamera)</span>
+        </div>
+      </div>
+      <button class="end-call-btn" onclick="stopPrivateCall()">📵 Aramayı Sonlandır</button>
+    </div>
+    <div id="pm-messages-box" class="pm-messages-box"></div>
+    <form class="pm-input-row" onsubmit="sendPMMessage(event)">
+      <input type="text" id="pm-input" placeholder="Özel mesajınızı yazın..." autocomplete="off" />
+      <button type="submit">Gönder</button>
+    </form>
+  </div>
+
+  <!-- ==================== FULL PROFESSIONAL ADMIN & MANAGEMENT PANEL MODAL ==================== -->
+  <div id="admin-modal-overlay" class="admin-modal-overlay hidden">
+    <div class="admin-modal">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <div class="admin-crown">👑</div>
+          <div>
+            <h2>ROOT PANEL</h2>
+            <span>SesliPanel v2.0 Yönetim</span>
+          </div>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-tab-btn active" data-atab="dashboard" onclick="switchAdminTab('dashboard')">
+            📊 Genel Bakış & Durum
+          </button>
+          <button class="admin-tab-btn" data-atab="design" onclick="switchAdminTab('design')">
+            🎨 Site, Köprü Yazısı & Radyo
+          </button>
+          <button class="admin-tab-btn" data-atab="users" onclick="switchAdminTab('users')">
+            👥 Üyeler & Yetkili Ekle
+          </button>
+          <button class="admin-tab-btn" data-atab="ranks" onclick="switchAdminTab('ranks')">
+            ✪ Rütbe & Yıldız Dizilimi
+          </button>
+          <button class="admin-tab-btn" data-atab="rooms" onclick="switchAdminTab('rooms')">
+            🏠 Sohbet Odaları Yönetimi
+          </button>
+          <button class="admin-tab-btn" data-atab="security" onclick="switchAdminTab('security')">
+            🛡️ Güvenlik, Ban & Loglar
+          </button>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <button class="admin-close-full-btn" onclick="closeAdminModal()">← Sohbete Dön</button>
+        </div>
+      </aside>
+
+      <!-- Admin Main Content -->
+      <div class="admin-content">
+        <header class="admin-content-header">
+          <h3 id="admin-section-title">📊 Yönetim Paneli — Genel Bakış</h3>
+          <button class="admin-x-btn" onclick="closeAdminModal()">×</button>
+        </header>
+
+        <div class="admin-content-body">
+          <!-- 1. DASHBOARD -->
+          <section id="admin-sec-dashboard" class="admin-sec active">
+            <div class="admin-stats-grid">
+              <div class="stat-card">
+                <span class="st-label">Sitedeki Toplam Kişi</span>
+                <strong class="st-val" id="adm-stat-site">406</strong>
+                <span class="st-sub">Aktif Çevrimiçi</span>
+              </div>
+              <div class="stat-card">
+                <span class="st-label">Aktif Sohbet Odası</span>
+                <strong class="st-val" id="adm-stat-rooms">5</strong>
+                <span class="st-sub">TEK OTURMA ODASI.. dahil</span>
+              </div>
+              <div class="stat-card">
+                <span class="st-label">Mikrofon & Kamera Yayını</span>
+                <strong class="st-val" id="adm-stat-speakers">3</strong>
+                <span class="st-sub">Canlı WebRTC Akışı</span>
+              </div>
+              <div class="stat-card">
+                <span class="st-label">Yasaklı (IP Ban)</span>
+                <strong class="st-val" id="adm-stat-bans">0</strong>
+                <span class="st-sub">Koruma Aktif</span>
+              </div>
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="admin-box">
+                <h4>⚡ Hızlı Yönetici Aksiyonları</h4>
+                <div class="quick-admin-actions">
+                  <button onclick="clearRoomChat()">🧹 Mevcut Odanın Yazılarını Sil</button>
+                  <button onclick="toggleRadioStream()">📻 TEK FM Canlı Radyo Test Et</button>
+                  <button onclick="switchAdminTab('design')">🌉 Köprü Üstü Site Adını Değiştir</button>
+                  <button onclick="switchAdminTab('users')">➕ Yeni Görevli / DJ / VIP Ekle</button>
+                </div>
+              </div>
+              <div class="admin-box">
+                <h4>📋 Son Sistem & Moderasyon Kayıtları</h4>
+                <div id="adm-dashboard-logs" class="adm-logs-mini"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. DESIGN, BRIDGE TEXT & RADIO -->
+          <section id="admin-sec-design" class="admin-sec">
+            <form id="admin-design-form" class="admin-form-grid" onsubmit="saveAdminSettings(event)">
+              <div class="admin-box">
+                <h4>🌉 Arka Plan & Köprü Üstü 3D Neon Yazı Ayarları</h4>
+                <label>Ana Domain / Site Adı (Köprü Üstü Yeşil Neon Yazı):</label>
+                <input type="text" id="adm-siteName" required />
+
+                <label>Slogan (Yeşil Kuşak İçi Beyaz Yazı):</label>
+                <input type="text" id="adm-siteSlogan" required />
+
+                <label>Alt Domainler (Noktalı Alt Satır):</label>
+                <input type="text" id="adm-subDomains" required />
+
+                <label>Oda Üst Başlık Karşılama Yazısı:</label>
+                <input type="text" id="adm-welcomeSubtitle" />
+
+                <label>Özel Arka Plan Görseli URL (Boş bırakılırsa Boğaz Köprüsü Gece teması kullanılır):</label>
+                <input type="text" id="adm-customBgUrl" placeholder="https://..." />
+              </div>
+
+              <div class="admin-box">
+                <h4>📻 Canlı Radyo & Sayaç Ayarları</h4>
+                <label>Radyo Adı (Köprü Altındaki Mikrofon Logosu):</label>
+                <input type="text" id="adm-radioName" required />
+
+                <label>Radyo Canlı Yayın Stream URL (MP3 / Shoutcast):</label>
+                <input type="text" id="adm-radioStreamUrl" />
+
+                <div class="form-row-2">
+                  <div>
+                    <label>Oda Kişi Sayısı Gösterimi:</label>
+                    <input type="number" id="adm-simulatedRoomCount" />
+                  </div>
+                  <div>
+                    <label>Site Geneli Kişi Sayısı (Rozet):</label>
+                    <input type="number" id="adm-simulatedSiteCount" />
+                  </div>
+                </div>
+
+                <label>Üst Medya Aygıt Uyarı Bandı Yazısı:</label>
+                <input type="text" id="adm-mediaWarningText" />
+
+                <button type="submit" class="adm-primary-btn">💾 Tasarım & Site Ayarlarını Kaydet (Anında Uygula)</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 3. USERS & STAFF MANAGEMENT -->
+          <section id="admin-sec-users" class="admin-sec">
+            <div class="admin-grid-2">
+              <div class="admin-box">
+                <h4>➕ Yeni Görevli / Üye Ekle veya Düzenle</h4>
+                <form id="adm-user-form" onsubmit="saveAdminUser(event)">
+                  <input type="hidden" id="adm-u-id" />
+                  <label>Rumuz (Kullanıcı Adı):</label>
+                  <input type="text" id="adm-u-username" placeholder="Örn: DJ_Kral veya ~Melek~" required />
+
+                  <label>Yetki / Yıldız Rütbesi:</label>
+                  <select id="adm-u-rank">
+                    <option value="root">Root (16 Kırmızı Yıldız ✪)</option>
+                    <option value="owner">Site Sahibi (16 Kırmızı Yıldız ✪)</option>
+                    <option value="superadmin">Süper Admin (16 Kırmızı Yıldız ✪)</option>
+                    <option value="dj">DJ / Yayıncı (16 Kırmızı Yıldız ✪)</option>
+                    <option value="operator">Operatör (16 Mor Yıldız ✪)</option>
+                    <option value="vip">VIP Üye (16 Mor Yıldız ✪)</option>
+                    <option value="member">Kayıtlı Üye (1 Siyah Yıldız ★)</option>
+                    <option value="guest">Misafir (Yıldızsız)</option>
+                  </select>
+
+                  <label>Durum Yazısı (Alt Satır):</label>
+                  <input type="text" id="adm-u-status" placeholder="Örn: l''Dj Y â y ı n D â''l" />
+
+                  <label>Avatar Fotoğraf URL:</label>
+                  <input type="text" id="adm-u-avatar" placeholder="https://..." />
+
+                  <div class="adm-checkbox-row">
+                    <label><input type="checkbox" id="adm-u-hand" checked /> ✋ El Kaldırma İkonu</label>
+                    <label><input type="checkbox" id="adm-u-onair" /> 🟢 Yayında İkonu</label>
+                    <label><input type="checkbox" id="adm-u-micqueue" /> 🎙️ Sol Alt Konuşmacı Hapı</label>
+                    <label><input type="checkbox" id="adm-u-cam" /> 📹 Kamera Açık</label>
+                  </div>
+
+                  <button type="submit" class="adm-primary-btn">✅ Kullanıcıyı Kaydet</button>
+                </form>
+              </div>
+
+              <div class="admin-box">
+                <h4>👥 Aktif Kullanıcılar & Görevliler Listesi</h4>
+                <div id="adm-users-table-wrap" class="adm-table-wrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. RANKS & STARS CUSTOMIZATION -->
+          <section id="admin-sec-ranks" class="admin-sec">
+            <div class="admin-box">
+              <h4>✪ Rütbe Yıldız Sayısı ve Renk Özelleştirme</h4>
+              <p class="adm-hint">Görseldeki sol listede yer alan kırmızı ve mor yıldız (✪) dizilimlerini buradan özelleştirebilirsiniz.</p>
+              <div id="adm-ranks-list" class="adm-ranks-list"></div>
+            </div>
+          </section>
+
+          <!-- 5. ROOMS MANAGEMENT -->
+          <section id="admin-sec-rooms" class="admin-sec">
+            <div class="admin-grid-2">
+              <div class="admin-box">
+                <h4>🏠 Yeni Oda Aç / Düzenle</h4>
+                <form onsubmit="saveAdminRoom(event)">
+                  <input type="hidden" id="adm-r-id" />
+                  <label>Oda Adı:</label>
+                  <input type="text" id="adm-r-name" placeholder="Örn: TEK OTURMA ODASI.." required />
+                  <label>Oda Alt Başlığı:</label>
+                  <input type="text" id="adm-r-subtitle" placeholder="🤍 Hoşgeldiniz 🤍" />
+                  <label>Oda Şifresi (Şifresiz için boş bırakın):</label>
+                  <input type="text" id="adm-r-password" placeholder="Şifre..." />
+                  <div class="form-row-2">
+                    <div>
+                      <label>Kapasite:</label>
+                      <input type="number" id="adm-r-capacity" value="250" />
+                    </div>
+                    <div>
+                      <label>Başlangıç Kişi Sayısı:</label>
+                      <input type="number" id="adm-r-basecount" value="61" />
+                    </div>
+                  </div>
+                  <button type="submit" class="adm-primary-btn">💾 Odayı Kaydet</button>
+                </form>
+              </div>
+              <div class="admin-box">
+                <h4>📋 Mevcut Sohbet Odaları</h4>
+                <div id="adm-rooms-list" class="adm-table-wrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SECURITY, SLOW MODE, BANS & LOGS -->
+          <section id="admin-sec-security" class="admin-sec">
+            <div class="admin-grid-2">
+              <div class="admin-box">
+                <h4>🛡️ Misafir Güvenlik & Huzur Politikası</h4>
+                <label>Misafir Mesaj Yazma Aralığı (Saniye - Görselde 8 sn):</label>
+                <input type="number" id="adm-guestCooldownSec" value="8" />
+                <label>Misafir Kısıtlama Kaldırma Süresi Metni:</label>
+                <input type="text" id="adm-guestRestrictionText" value="4 saat, 2 dakika, 10 saniye" />
+                <label>Küfür & Reklam Filtresi (Virgülle ayırın):</label>
+                <input type="text" id="adm-badWords" />
+                <button type="button" class="adm-primary-btn" onclick="saveSecuritySettings()">🛡️ Güvenlik Ayarlarını Kaydet</button>
+
+                <h4 style="margin-top:20px;">⛔ Yasaklı (IP Ban) Kullanıcılar</h4>
+                <div id="adm-bans-list" class="adm-bans-list"></div>
+              </div>
+
+              <div class="admin-box">
+                <h4>📜 Canlı Yönetim & Moderasyon Logları</h4>
+                <div id="adm-full-logs" class="adm-full-logs"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CANLI OKEY SALONU & 4 KİŞİLİK OKEY MASASI MODAL ==================== -->
+  <div id="okey-modal-overlay" class="okey-modal-overlay hidden">
+    <div class="okey-modal">
+      <!-- Top Bar of Okey Hall -->
+      <header class="okey-top-bar">
+        <div class="okey-brand">
+          <span class="okey-icon">🎲</span>
+          <div>
+            <h2>CANLI OKEY SALONU</h2>
+            <span id="okey-current-table-title">Masa Seçin veya Yeni Masa Kurun</span>
+          </div>
+        </div>
+        <div class="okey-top-actions">
+          <button type="button" class="okey-lobby-toggle-btn" onclick="showOkeyLobbyView()">
+            🏛️ Masalar Lobisi
+          </button>
+          <button type="button" class="okey-new-table-btn" onclick="showOkeyLobbyView(true)">
+            ➕ Yeni Masa Kur
+          </button>
+          <button type="button" id="okey-compact-toggle-btn" class="okey-compact-btn" onclick="toggleOkeyCompactMode()" title="Okey penceresini küçültüp sol tarafta sohbeti gör">
+            🗗 Küçült / Sohbeti Gör
+          </button>
+          <button type="button" class="okey-close-btn" onclick="closeOkeyModal()">
+            ← Sohbete Dön
+          </button>
+        </div>
+      </header>
+
+      <div class="okey-main-body">
+        <!-- VIEW 1: OKEY LOBBY (TABLES LIST & CREATE TABLE) -->
+        <div id="okey-lobby-view" class="okey-lobby-view">
+          <div class="okey-lobby-grid">
+            <!-- Left: Active Tables in Room -->
+            <div class="okey-lobby-col">
+              <div class="okey-sec-head">
+                <h3>🪑 Odadaki Aktif Okey Masaları</h3>
+                <span>Masaya oturup hemen oynayabilirsiniz</span>
+              </div>
+              <div id="okey-tables-list" class="okey-tables-list"></div>
+            </div>
+
+            <!-- Right: Create New Okey Table Card -->
+            <div class="okey-create-card">
+              <h3>➕ Yeni Canlı Okey Masası Kur</h3>
+              <p class="okey-hint">Masayı kurduğunuzda sohbet odasına otomatik davet mesajı düşer. İsterseniz gerçek kişileri bekleyebilir veya odadaki bot üyelerle hemen başlayabilirsiniz.</p>
+              <form onsubmit="handleCreateOkeyTable(event)">
+                <label>Masa Adı:</label>
+                <input type="text" id="okey-create-name" placeholder="Örn: Dostluk & Muhabbet Masası" required />
+
+                <div class="form-row-2">
+                  <div>
+                    <label>Hedef Puan:</label>
+                    <select id="okey-create-score">
+                      <option value="10">10 Puan</option>
+                      <option value="20">20 Puan</option>
+                      <option value="5">5 Puan (Hızlı)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Oyun Türü:</label>
+                    <select id="okey-create-paired">
+                      <option value="false">Tekli (Bireysel)</option>
+                      <option value="true">Eşli (2'ye 2)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="okey-check-label">
+                  <input type="checkbox" id="okey-create-fillbots" checked />
+                  <span>🤖 Boş koltuklara odadaki bot üyeleri oturt ve hemen başlat</span>
+                </label>
+
+                <button type="submit" class="okey-submit-create-btn">
+                  🎲 Masayı Kur & Odaya Davet Gönder
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: ACTIVE 4-PLAYER GREEN FELT OKEY TABLE + WOODEN ISTAKA -->
+        <div id="okey-table-view" class="okey-table-view hidden">
+          <div class="okey-game-layout">
+            <!-- Left/Center: Green Felt Okey Table + Wooden Rack (Istaka) -->
+            <div class="okey-board-column">
+              <!-- Green Felt Table -->
+              <div class="okey-green-felt">
+                <!-- Table Quick Controls Bar -->
+                <div class="felt-top-controls">
+                  <button type="button" id="btn-fill-bots-start" class="felt-ctrl-btn gold" onclick="fillBotsAndStartCurrentTable()">
+                    ⚡ Boş Koltuklara Bot Oturt & Yeni El Başlat
+                  </button>
+                  <button type="button" class="felt-ctrl-btn" onclick="inviteRoomToCurrentTable()">
+                    📢 Odaya Davet Gönder
+                  </button>
+                  <button type="button" class="felt-ctrl-btn" onclick="sendTableTreat('🫖 Herkese Taze Çay İkram Etti!')">
+                    🫖 Çay İkram Et
+                  </button>
+                  <button type="button" class="felt-ctrl-btn" onclick="sendTableTreat('☕ Herkese Türk Kahvesi Gönderdi!')">
+                    ☕ Kahve Gönder
+                  </button>
+                </div>
+
+                <!-- TOP PLAYER (Kuzey / Karşı Oyuncu) -->
+                <div id="okey-seat-top" class="okey-seat-box seat-top"></div>
+
+                <!-- LEFT PLAYER (Batı / Sol Oyuncu) -->
+                <div id="okey-seat-left" class="okey-seat-box seat-left"></div>
+
+                <!-- RIGHT PLAYER (Doğu / Sağ Oyuncu) -->
+                <div id="okey-seat-right" class="okey-seat-box seat-right"></div>
+
+                <!-- BOTTOM PLAYER (Güney / Sen) -->
+                <div id="okey-seat-bottom" class="okey-seat-box seat-bottom"></div>
+
+                <!-- 4 DISCARD ZONES (Taş Atma Köşeleri) -->
+                <!-- Top-Left: Left Player's Discard (You can draw from here!) -->
+                <div class="discard-zone discard-from-left" onclick="drawFromLeftDiscard()" title="Sol Oyuncunun Attığı Taş (Yandan Almak İçin Tıkla)">
+                  <span class="dz-label">⬅️ Yandan Al</span>
+                  <div id="discard-slot-left" class="discard-tile-holder"></div>
+                </div>
+
+                <!-- Bottom-Right: Your Discard (You throw tiles here!) -->
+                <div class="discard-zone discard-my-right" onclick="discardSelectedTile()" title="Seçili Taşı Buraya At">
+                  <span class="dz-label">👉 Taş At</span>
+                  <div id="discard-slot-bottom" class="discard-tile-holder"></div>
+                </div>
+
+                <!-- Top-Right: Right Player's Discard -->
+                <div class="discard-zone discard-from-right">
+                  <span class="dz-label">Sağ Atılan</span>
+                  <div id="discard-slot-right" class="discard-tile-holder"></div>
+                </div>
+
+                <!-- Bottom-Left / Upper: Top Player's Discard -->
+                <div class="discard-zone discard-from-top">
+                  <span class="dz-label">Karşı Atılan</span>
+                  <div id="discard-slot-top" class="discard-tile-holder"></div>
+                </div>
+
+                <!-- CENTER DECK, INDICATOR (GÖSTERGE) & OKEY JOKER DISPLAY -->
+                <div class="felt-center-hub">
+                  <!-- Gösterge Tile -->
+                  <div class="hub-card">
+                    <span class="hub-label">GÖSTERGE</span>
+                    <div id="okey-indicator-holder" class="hub-tile-slot"></div>
+                  </div>
+
+                  <!-- Center Stock Deck (Click to Draw Tile) -->
+                  <div class="hub-card deck-card" onclick="drawFromCenterDeck()" title="Ortadan Taş Çekmek İçin Tıklayın">
+                    <span class="hub-label">ORTADAN ÇEK</span>
+                    <div class="center-deck-stack">
+                      <span id="okey-deck-count">49</span>
+                    </div>
+                  </div>
+
+                  <!-- Active Okey (Joker) Info -->
+                  <div class="hub-card">
+                    <span class="hub-label">👑 OKEY TAŞI</span>
+                    <div id="okey-joker-holder" class="hub-tile-slot"></div>
+                  </div>
+                </div>
+
+                <!-- TURN STATUS BANNER -->
+                <div id="okey-turn-banner" class="okey-turn-banner">
+                  Masaya oturun veya "Boş Koltuklara Bot Oturt & Yeni El Başlat" butonuna tıklayın.
+                </div>
+              </div>
+
+              <!-- 2-ROW 28-SLOT WOODEN ISTAKA (RACK) + ACTION BUTTONS -->
+              <div class="okey-istaka-area">
+                <div class="istaka-toolbar">
+                  <div class="istaka-left-tools">
+                    <button type="button" class="istaka-btn" onclick="autoSortIstakaSeries()">
+                      🔢 Seri (Per) Diz
+                    </button>
+                    <button type="button" class="istaka-btn" onclick="autoSortIstakaPairs()">
+                      👯 Çift Diz
+                    </button>
+                  </div>
+
+                  <div class="istaka-hint-text">
+                    💡 <strong>Ortadan Çek</strong> veya <strong>⬅️ Yandan Al</strong> üzerine tıklayın ya da <strong>fare/elle ıstakaya sürükleyin</strong>. Taş atmak için ıstakadaki taşı <strong>yukarı masaya/Taş At alanına sürükleyip bırakın</strong> (veya çift tıklayın).
+                  </div>
+
+                  <div class="istaka-right-tools">
+                    <button type="button" class="istaka-btn discard-btn" onclick="discardSelectedTile()">
+                      👉 Seçili Taşı At
+                    </button>
+                    <button type="button" class="istaka-btn finish-btn" onclick="finishOkeyHand('normal')">
+                      🏆 Eli Bitir (Okey!)
+                    </button>
+                    <button type="button" class="istaka-btn cift-btn" onclick="finishOkeyHand('cift')">
+                      ✨ Çifte Bitir
+                    </button>
+                  </div>
+                </div>
+
+                <!-- The Wooden Rack (2 rows x 14 slots = 28 slots) -->
+                <div class="wooden-istaka">
+                  <div id="istaka-row-1" class="istaka-row"></div>
+                  <div class="istaka-wood-divider"></div>
+                  <div id="istaka-row-2" class="istaka-row"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Table Scoreboard & Table Live Chat -->
+            <aside class="okey-side-panel">
+              <div class="okey-score-card">
+                <h4>🏆 Masa Oyuncuları & Skor</h4>
+                <div id="okey-scoreboard-list" class="okey-scoreboard-list"></div>
+              </div>
+
+              <div class="okey-chat-card">
+                <h4>💬 Masa İçi Canlı Sohbet</h4>
+                <div id="okey-table-chat-box" class="okey-table-chat-box"></div>
+                <form class="okey-chat-form" onsubmit="sendOkeyTableChat(event)">
+                  <input type="text" id="okey-table-chat-input" placeholder="Masaya yaz..." autocomplete="off" />
+                  <button type="submit">Gönder</button>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÜYE PROFİLİ & SOSYAL DUVAR (WALL) MODAL ==================== -->
+  <div id="profile-wall-modal-overlay" class="profile-wall-modal-overlay hidden">
+    <div class="profile-wall-modal">
+      <!-- Top Bar -->
+      <header class="pw-top-bar">
+        <div class="pw-brand">
+          <span class="pw-logo-icon">📱</span>
+          <div>
+            <h2>TURKUAZ FM — ÜYE PROFİLİ & SOSYAL DUVAR</h2>
+            <span id="pw-header-subtitle">Üye duvarında yazı ve fotoğraf paylaşın, beğenin ve yorum yapın</span>
+          </div>
+        </div>
+        <div class="pw-top-actions">
+          <button type="button" class="pw-nav-btn" onclick="openProfileWallModal(state.self?.id)">
+            👤 Kendi Duvarım
+          </button>
+          <button type="button" class="pw-nav-btn feed" onclick="openProfileWallModal('ALL')">
+            🌐 Tüm Üyelerin Duvar Akışı
+          </button>
+          <button type="button" class="pw-close-btn" onclick="closeProfileWallModal()">
+            ← Sohbete Dön
+          </button>
+        </div>
+      </header>
+
+      <div class="pw-main-layout">
+        <!-- Left Sidebar: Member Directory & Bio Info -->
+        <aside class="pw-left-sidebar">
+          <!-- Selected Member Profile Summary Card -->
+          <div class="pw-bio-card">
+            <h4>📌 Üye Hakkında & Bilgiler</h4>
+            <p id="pw-bio-text" class="pw-bio-text">🤍 TURKUAZ FM ailesinin değerli üyesi.</p>
+            <div class="pw-meta-list">
+              <div><span>📍 Şehir:</span> <strong id="pw-meta-city">İstanbul</strong></div>
+              <div><span>🎂 Yaş:</span> <strong id="pw-meta-age">Belirtilmedi</strong></div>
+              <div><span>❤️ İlişki Durumu:</span> <strong id="pw-meta-relationship">Belirtilmedi</strong></div>
+              <div><span>⭐ Rütbe:</span> <strong id="pw-meta-rank">VIP</strong></div>
+              <div><span>📅 Katılım:</span> <strong id="pw-meta-joined">Kasım 2026</strong></div>
+            </div>
+
+            <!-- Action Buttons when viewing another member's profile -->
+            <div id="pw-visitor-actions" class="pw-visitor-actions">
+              <button type="button" id="pw-friend-btn" onclick="pwToggleFriendOwner()" style="grid-column: 1 / -1; background: linear-gradient(135deg, #0d9488, #06b6d4); color: #fff; font-weight: 800;">
+                🤝 Arkadaş Ekle
+              </button>
+              <button type="button" onclick="pwSendPMToOwner()">💬 Özel Mesaj</button>
+              <button type="button" onclick="pwCallOwner()">📹 Kameralı Ara</button>
+            </div>
+
+            <!-- Edit Cover & Bio Toggle when viewing own profile -->
+            <button type="button" id="pw-edit-bio-toggle" class="pw-edit-bio-btn hidden" onclick="togglePwBioEditForm()">
+              ✏️ Kapak Resmi & Biyografi Düzenle
+            </button>
+            <form id="pw-bio-edit-form" class="pw-bio-edit-form hidden" onsubmit="savePwBioSettings(event)">
+              <label>Kendi Profil Fotoğrafın:</label>
+              <label class="pw-upload-file-btn">
+                📷 Kendi Resmini Yükle
+                <input type="file" id="pw-edit-avatar-file" accept="image/*" hidden onchange="handlePwAvatarFileUpload(event)" />
+              </label>
+              <div id="pw-edit-avatar-preview-wrap" class="pw-edit-preview-wrap hidden">
+                <img id="pw-edit-avatar-preview" src="" alt="Önizleme" />
+                <span>Yeni profil resmi seçildi</span>
+              </div>
+
+              <label>Kapak Fotoğrafı:</label>
+              <input type="text" id="pw-edit-cover-input" placeholder="https://... veya aşağıdan yükle" />
+              <label class="pw-upload-file-btn secondary">
+                🖼️ Kapak Resmi Yükle
+                <input type="file" id="pw-edit-cover-file" accept="image/*" hidden onchange="handlePwCoverFileUpload(event)" />
+              </label>
+
+              <label>Şehir:</label>
+              <input type="text" id="pw-edit-city-input" placeholder="Örn: İstanbul, İzmir..." />
+
+              <label>Yaş:</label>
+              <input type="number" id="pw-edit-age-input" min="18" max="99" placeholder="Örn: 25" />
+
+              <label>İlişki Durumu:</label>
+              <select id="pw-edit-relationship-input" class="pw-edit-select">
+                <option value="Belirtilmedi">Belirtilmedi</option>
+                <option value="Bekar">Bekar</option>
+                <option value="Evli">Evli</option>
+                <option value="Aşık ❤️">Aşık ❤️</option>
+                <option value="İlişkisi Var 💑">İlişkisi Var 💑</option>
+                <option value="Nişanlı 💍">Nişanlı 💍</option>
+                <option value="Sözlü">Sözlü</option>
+                <option value="Karmaşık">Karmaşık</option>
+                <option value="Ayrı / Boşanmış">Ayrı / Boşanmış</option>
+              </select>
+
+              <label>Hakkımda / Biyografi:</label>
+              <textarea id="pw-edit-bio-input" rows="2" placeholder="Kendinizi tanıtın..."></textarea>
+              <button type="submit">💾 Kaydet</button>
+            </form>
+          </div>
+
+          <!-- Selected Member's Friends List -->
+          <div class="pw-members-directory" id="pw-friends-card">
+            <h4>🤝 Arkadaşları (<span id="pw-friends-count">0</span>)</h4>
+            <div id="pw-friends-list" class="pw-members-list"></div>
+          </div>
+
+          <!-- Other Registered Members List to Browse Their Walls -->
+          <div class="pw-members-directory">
+            <h4>👥 Kayıtlı Üyelerin Duvarları</h4>
+            <div id="pw-members-list" class="pw-members-list"></div>
+          </div>
+        </aside>
+
+        <!-- Right Main Scroll Area: Cover Banner + Post Composer + Wall Feed -->
+        <div class="pw-feed-column">
+          <!-- Profile Cover & Avatar Header -->
+          <div class="pw-cover-banner" id="pw-cover-banner">
+            <div class="pw-cover-gradient"></div>
+            <div class="pw-profile-header-content">
+              <img id="pw-profile-avatar" class="pw-profile-avatar" src="" alt="" />
+              <div class="pw-profile-titles">
+                <div class="pw-name-row">
+                  <h1 id="pw-profile-name">ZERO</h1>
+                  <span id="pw-profile-role-badge" class="pw-role-badge">Root</span>
+                </div>
+                <div id="pw-profile-stars" class="pw-profile-stars"></div>
+                <p id="pw-profile-status">Sistem Yöneticisi</p>
+              </div>
+              <div class="pw-profile-stats">
+                <div class="pw-stat-box">
+                  <strong id="pw-stat-posts">0</strong>
+                  <span>Paylaşım</span>
+                </div>
+                <div class="pw-stat-box">
+                  <strong id="pw-stat-likes">0</strong>
+                  <span>Beğeni</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wall Post Composer Card (Share Text & Upload/Paste Photo) -->
+          <div class="pw-composer-card">
+            <div class="pw-composer-top">
+              <img id="pw-composer-self-avatar" src="" alt="" />
+              <textarea
+                id="pw-post-text-input"
+                rows="3"
+                placeholder="Duvarında bir yazı, düşünce veya anı paylaş..."
+              ></textarea>
+            </div>
+
+            <!-- Image Preview if user selected a file or entered URL -->
+            <div id="pw-image-preview-wrap" class="pw-image-preview-wrap hidden">
+              <img id="pw-image-preview-img" src="" alt="Önizleme" />
+              <button type="button" onclick="clearPwComposerImage()">× Resmi Kaldır</button>
+            </div>
+
+            <!-- Optional Image URL Input Box -->
+            <div id="pw-url-input-wrap" class="pw-url-input-wrap hidden">
+              <input
+                type="text"
+                id="pw-post-image-url"
+                placeholder="Resim URL'si yapıştırın (https://...)"
+                oninput="previewPwImageUrl(this.value)"
+              />
+            </div>
+
+            <div class="pw-composer-toolbar">
+              <div class="pw-tool-left">
+                <!-- Upload Image from PC/Phone -->
+                <label class="pw-upload-btn" title="Bilgisayardan veya Telefondan Resim Yükle">
+                  📷 Fotoğraf Yükle
+                  <input type="file" id="pw-post-image-file" accept="image/*" hidden onchange="handlePwImageFileSelect(event)" />
+                </label>
+
+                <!-- Or Paste Image URL -->
+                <button type="button" class="pw-tool-btn" onclick="togglePwUrlInput()">
+                  🔗 Resim Linki
+                </button>
+
+                <!-- Mood / Activity Selector -->
+                <select id="pw-post-mood" class="pw-mood-select">
+                  <option value="✍️ Duvar Paylaşımı">✍️ Duvar Paylaşımı</option>
+                  <option value="📷 Fotoğraf Anısı">📷 Fotoğraf Anısı</option>
+                  <option value="☕ Kahve Keyfi">☕ Kahve Keyfi</option>
+                  <option value="🎧 Müzik Dinliyor">🎧 Müzik Dinliyor</option>
+                  <option value="🎲 Okey Masasında">🎲 Okey Masasında</option>
+                  <option value="🌙 Gece Modu">🌙 Gece Modu</option>
+                  <option value="❤️ Harika Hissediyor">❤️ Harika Hissediyor</option>
+                </select>
+              </div>
+
+              <div class="pw-tool-right">
+                <label class="pw-announce-check" title="Paylaşımı aynı zamanda sohbet odasında da duyur">
+                  <input type="checkbox" id="pw-announce-room" checked />
+                  <span>Odaya Duyur</span>
+                </label>
+                <button type="button" class="pw-publish-btn" onclick="submitWallPost()">
+                  🚀 Duvarda Paylaş
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wall Posts Stream -->
+          <div id="pw-posts-stream" class="pw-posts-stream"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ATTACHMENT / STICKER MODAL ==================== -->
+  <div id="attachment-modal" class="attachment-modal-overlay hidden">
+    <div class="attachment-modal">
+      <div class="att-header">
+        <h4>📎 Sohbete Resim veya Çıkartma (Sticker) Gönder</h4>
+        <button onclick="closeAttachmentModal()">×</button>
+      </div>
+      <div class="att-body">
+        <p class="att-label">Hazır SesliSohbet Çıkartmaları (Tek Tıkla Gönder):</p>
+        <div class="sticker-grid">
+          <button onclick="sendQuickSticker('round-seal', '♪   ♫   ♬  ... Bir tutku... 🍺')">
+            <span class="seal-preview">🍺</span>
+            <span>Bir Tutku Mührü</span>
+          </button>
+          <button onclick="sendQuickSticker('coffee', '☕ Keyifli Sohbetler')">
+            <span class="seal-preview">☕</span>
+            <span>Türk Kahvesi</span>
+          </button>
+          <button onclick="sendQuickSticker('mic-onair', '🎙️ Canlı Yayındayız!')">
+            <span class="seal-preview">🎙️</span>
+            <span>Canlı Yayın</span>
+          </button>
+          <button onclick="sendQuickSticker('rose', '🌹 Hoşgeldiniz')">
+            <span class="seal-preview">🌹</span>
+            <span>Gül İkramı</span>
+          </button>
+        </div>
+        <hr class="att-hr" />
+        <p class="att-label">Bilgisayardan Resim Dosyası Seç veya Görsel URL Yapıştır:</p>
+        <input type="file" id="chat-image-file" accept="image/*" onchange="handleImageFileUpload(event)" />
+        <div class="att-url-row">
+          <input type="text" id="chat-image-url" placeholder="Görsel URL (https://...)" />
+          <button onclick="sendImageUrlToChat()">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING MULTI-CHANNEL RADIO PLAYER WIDGET ==================== -->
+  <div id="floating-radio-player" class="floating-radio-player" style="display: none !important;">
+    <!-- Minimized Pill Bar (Always visible at bottom-right above footer & inside Okey) -->
+    <div class="frp-mini-bar">
+      <div class="frp-disc" id="frp-disc" onclick="toggleRadioStream()" title="Oynat / Durdur">
+        🎙️
+      </div>
+      <div class="frp-mini-meta" onclick="toggleFloatingRadioPanel()">
+        <div class="frp-mini-title">
+          <span id="frp-live-dot" class="frp-live-dot"></span>
+          <strong id="frp-mini-station">TURKUAZ FM — Türkçe Pop & Hit</strong>
+        </div>
+        <span id="frp-mini-nowplaying">7/24 Kesintisiz Canlı Müzik Yayını</span>
+      </div>
+      <div class="frp-mini-controls">
+        <button type="button" class="frp-ctrl-btn" onclick="prevRadioStation()" title="Önceki Kanal">⏮</button>
+        <button type="button" id="frp-play-btn" class="frp-ctrl-btn play" onclick="toggleRadioStream()" title="Oynat / Durdur">▶</button>
+        <button type="button" class="frp-ctrl-btn" onclick="nextRadioStation()" title="Sonraki Kanal">⏭</button>
+        <button type="button" class="frp-ctrl-btn expand" onclick="toggleFloatingRadioPanel()" title="Radyo Kanalları & İstek Hattı">🔼</button>
+      </div>
+    </div>
+
+    <!-- Expanded Radio Drawer (Channels, Volume, Song Request Line) -->
+    <div id="frp-expanded-body" class="frp-expanded-body hidden">
+      <div class="frp-exp-header">
+        <div>
+          <h4>📻 CANLI RADYO & MÜZİK ÇALAR</h4>
+          <span>Sohbet ederken veya Okey oynarken kesintisiz müzik dinleyin</span>
+        </div>
+        <button type="button" class="frp-close-exp" onclick="toggleFloatingRadioPanel()">×</button>
+      </div>
+
+      <!-- Volume Row -->
+      <div class="frp-volume-row">
+        <button type="button" id="frp-mute-btn" onclick="toggleRadioMute()">🔊</button>
+        <input
+          type="range"
+          id="frp-vol-slider"
+          min="0"
+          max="100"
+          value="80"
+          oninput="changeRadioVolume(this.value)"
+        />
+        <span id="frp-vol-label">80%</span>
+      </div>
+
+      <!-- Radio Channels Grid -->
+      <div class="frp-channels-title">🎵 Radyo Frekansı / Kanal Seçin:</div>
+      <div id="frp-channels-grid" class="frp-channels-grid"></div>
+
+      <!-- Live DJ Song Request Form -->
+      <form class="frp-request-form" onsubmit="sendRadioSongRequest(event)">
+        <div class="frp-channels-title">🎤 Canlı Yayın İstek Hattı (Odaya & DJ'e Gönder):</div>
+        <div class="frp-req-inputs">
+          <input type="text" id="frp-req-song" placeholder="İstek şarkı & sanatçı adı..." required />
+          <input type="text" id="frp-req-dedicate" placeholder="Kime armağan? (İsteğe bağlı)" />
+          <button type="submit">🎧 İstek Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HIDDEN AUDIO ELEMENT FOR TEK FM LIVE RADIO -->
+  <audio id="radio-audio-player" crossorigin="anonymous"></audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js?v=20261126_5"></script>
+</body>
+</html>

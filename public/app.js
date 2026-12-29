@@ -1873,11 +1873,11 @@ function updatePMBadge() {
   }
 }
 
-async function startPrivateCallFromPM(mode) {
-  if (!state.activePMTarget) return;
+async function activatePrivateCallMedia(mode, targetName) {
   const stage = document.getElementById('pm-call-stage');
-  stage.classList.remove('hidden');
-  document.getElementById('pm-remote-label').textContent = state.activePMTarget.username;
+  if (stage) stage.classList.remove('hidden');
+  const label = document.getElementById('pm-remote-label');
+  if (label) label.textContent = targetName || (state.activePMTarget ? state.activePMTarget.username : 'Görüşme');
 
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -1887,12 +1887,121 @@ async function startPrivateCallFromPM(mode) {
     state.privateCallStream = stream;
     const localVid = document.getElementById('pm-local-video');
     if (localVid) localVid.srcObject = stream;
-  } catch (e) {}
+  } catch (e) {
+    showToast('⚠️ Kamera veya mikrofon izni alınamadı.');
+  }
 
-  showToast(`📞 ${state.activePMTarget.username} ile özel ${mode === 'video' ? 'kameralı' : 'sesli'} görüşme başlatıldı.`);
+  showToast(`📞 ${targetName || ''} ile özel ${mode === 'video' ? 'kameralı' : 'sesli'} görüşme başladı.`);
 }
 
+async function startPrivateCallFromPM(mode) {
+  if (!state.activePMTarget) return;
+  const targetId = state.activePMTarget.id;
+  const targetName = state.activePMTarget.username;
+
+  state.activePrivateCallPeerId = targetId;
+  state.pendingOutgoingCall = { toUserId: targetId, mode };
+
+  const stage = document.getElementById('pm-call-stage');
+  if (stage) stage.classList.remove('hidden');
+  const label = document.getElementById('pm-remote-label');
+  if (label) label.textContent = `⏳ ${targetName} aranıyor... (Onay bekleniyor)`;
+
+  socket.emit('call:invite', { toUserId: targetId, mode });
+  showToast(`📞 ${targetName} aranıyor... Karşı tarafın onayı bekleniyor.`);
+}
+
+function showIncomingPrivateCallModal(data) {
+  state.incomingPrivateCall = data;
+  let modal = document.getElementById('incoming-private-call-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'incoming-private-call-modal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    document.body.appendChild(modal);
+  }
+  const modeLabel = data.mode === 'video' ? '📹 Kameralı Özel Arama' : '📞 Sesli Özel Arama';
+  modal.innerHTML = `
+    <div style="background:#0f172a;border:2px solid #0ea5e9;border-radius:18px;max-width:340px;width:100%;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <img src="${escapeHtml(data.fromAvatar || '')}" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8;margin:0 auto 12px;display:block;" />
+      <div style="font-size:17px;font-weight:800;margin-bottom:4px;">${escapeHtml(data.fromName || 'Kullanıcı')}</div>
+      <div style="font-size:13px;color:#38bdf8;font-weight:700;margin-bottom:10px;">${modeLabel}</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:18px;">Onaylamadan kameranız ve mikrofonunuz açılmaz.</div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" onclick="acceptIncomingPrivateCall()" style="flex:1;padding:10px 14px;border:none;border-radius:10px;background:#10b981;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">✅ Onayla</button>
+        <button type="button" onclick="rejectIncomingPrivateCall()" style="flex:1;padding:10px 14px;border:none;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">❌ Reddet</button>
+      </div>
+    </div>
+  `;
+  modal.style.display = 'flex';
+}
+
+function hideIncomingPrivateCallModal() {
+  const modal = document.getElementById('incoming-private-call-modal');
+  if (modal) modal.style.display = 'none';
+  state.incomingPrivateCall = null;
+}
+
+async function acceptIncomingPrivateCall() {
+  const call = state.incomingPrivateCall;
+  if (!call) return;
+  hideIncomingPrivateCallModal();
+  state.activePrivateCallPeerId = call.fromId;
+  openPMModalWithUser(call.fromId, false);
+  socket.emit('call:accept', { toUserId: call.fromId, mode: call.mode });
+  await activatePrivateCallMedia(call.mode, call.fromName);
+}
+
+function rejectIncomingPrivateCall() {
+  const call = state.incomingPrivateCall;
+  if (!call) return;
+  hideIncomingPrivateCallModal();
+  socket.emit('call:reject', { toUserId: call.fromId, mode: call.mode });
+  showToast('❌ Arama reddedildi.');
+}
+
+socket.on('call:incoming', (data) => {
+  showIncomingPrivateCallModal(data);
+});
+
+socket.on('call:accepted', async (data) => {
+  state.pendingOutgoingCall = null;
+  state.activePrivateCallPeerId = data.fromId;
+  await activatePrivateCallMedia(data.mode, data.fromName);
+});
+
+socket.on('call:rejected', (data) => {
+  state.pendingOutgoingCall = null;
+  state.activePrivateCallPeerId = null;
+  const stage = document.getElementById('pm-call-stage');
+  if (stage) stage.classList.add('hidden');
+  if (state.privateCallStream) {
+    state.privateCallStream.getTracks().forEach(t => t.stop());
+    state.privateCallStream = null;
+  }
+  showToast(`❌ ${data.fromName || 'Kullanıcı'} aramanızı reddetti.`);
+});
+
+socket.on('call:ended', (data) => {
+  hideIncomingPrivateCallModal();
+  state.pendingOutgoingCall = null;
+  state.activePrivateCallPeerId = null;
+  const stage = document.getElementById('pm-call-stage');
+  if (stage) stage.classList.add('hidden');
+  if (state.privateCallStream) {
+    state.privateCallStream.getTracks().forEach(t => t.stop());
+    state.privateCallStream = null;
+  }
+  showToast(`📞 ${data.fromName || 'Kullanıcı'} görüşmeyi sonlandırdı.`);
+});
+
 function stopPrivateCall() {
+  const peerId = state.activePrivateCallPeerId || state.pendingOutgoingCall?.toUserId;
+  if (peerId) {
+    socket.emit('call:end', { toUserId: peerId });
+  }
+  state.pendingOutgoingCall = null;
+  state.activePrivateCallPeerId = null;
   const stage = document.getElementById('pm-call-stage');
   if (stage) stage.classList.add('hidden');
   if (state.privateCallStream) {

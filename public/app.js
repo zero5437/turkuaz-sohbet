@@ -36,8 +36,24 @@ let state = {
 
 // ==================== INITIALIZATION ====================
 window.addEventListener('DOMContentLoaded', () => {
-  // Log in as Root by default (matches top-right Root/Root badge in screenshot)
-  socket.emit('user:login', { mode: 'preset', userId: 'u-root' });
+  // Restore previous chat session on F5 refresh so user stays in chat instead of landing page
+  let restoredSession = null;
+  try {
+    const raw = sessionStorage.getItem('turkuaz_chat_session');
+    if (raw) restoredSession = JSON.parse(raw);
+  } catch (e) {}
+
+  if (restoredSession && restoredSession.userId) {
+    socket.emit('user:login', {
+      mode: restoredSession.mode || 'preset',
+      userId: restoredSession.userId,
+      roomId: restoredSession.roomId || 'tek-oturma-odasi'
+    });
+    hideLandingScreen();
+  } else {
+    // Log in as Root preview by default
+    socket.emit('user:login', { mode: 'preset', userId: 'u-root' });
+  }
 
   // Start the live countdown on the blue policy box ("4 saat, 2 dakika, 10 saniye")
   startPolicyCountdown();
@@ -185,6 +201,14 @@ socket.on('state:users', (newUsers) => {
 
 socket.on('room:joined', ({ room, messages, speakers }) => {
   state.currentRoomId = room.id;
+  try {
+    const raw = sessionStorage.getItem('turkuaz_chat_session');
+    if (raw) {
+      const sess = JSON.parse(raw);
+      sess.roomId = room.id;
+      sessionStorage.setItem('turkuaz_chat_session', JSON.stringify(sess));
+    }
+  } catch (e) {}
   state.messages = messages || [];
   state.speakers = speakers || [];
 
@@ -3946,6 +3970,7 @@ function hideLandingScreen() {
 }
 
 function showLandingScreen() {
+  try { sessionStorage.removeItem('turkuaz_chat_session'); } catch (e) {}
   document.getElementById('landing-screen')?.classList.remove('hidden');
   renderLandingPageData();
   if (typeof showLandingAlert === 'function') {
@@ -4014,6 +4039,14 @@ async function handleLandingMemberLogin(e) {
     if (state.slowModeTimer) clearInterval(state.slowModeTimer);
     state.slowModeTimer = null;
 
+    try {
+      sessionStorage.setItem('turkuaz_chat_session', JSON.stringify({
+        mode: 'preset',
+        userId: data.user.id,
+        roomId
+      }));
+    } catch (e) {}
+
     socket.emit('user:login', {
       mode: 'preset',
       userId: data.user.id,
@@ -4071,6 +4104,14 @@ async function handleLandingMemberRegister(e) {
     state.simulatedSlowMode = false;
     if (state.slowModeTimer) clearInterval(state.slowModeTimer);
     state.slowModeTimer = null;
+
+    try {
+      sessionStorage.setItem('turkuaz_chat_session', JSON.stringify({
+        mode: 'preset',
+        userId: data.user.id,
+        roomId
+      }));
+    } catch (e) {}
 
     socket.emit('user:login', {
       mode: 'preset',

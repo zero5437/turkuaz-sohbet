@@ -1334,6 +1334,25 @@ function isVipOnlyRoom(roomOrId) {
 }
 
 // Member Login with Username & Password (Üye ve Yetkili Girişi)
+function getRealClientIp(reqOrHandshake) {
+  try {
+    const headers = reqOrHandshake?.headers || {};
+    const xff = headers['x-forwarded-for'];
+    if (xff) {
+      const first = String(xff).split(',')[0].trim();
+      if (first) return first.replace(/^::ffff:/, '');
+    }
+    const raw =
+      reqOrHandshake?.address ||
+      reqOrHandshake?.socket?.remoteAddress ||
+      reqOrHandshake?.connection?.remoteAddress ||
+      '';
+    return String(raw).replace(/^::ffff:/, '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
 app.post('/api/auth/login', (req, res) => {
   const { username, password, roomId } = req.body;
   const cleanName = (username || '').trim();
@@ -1382,6 +1401,17 @@ app.post('/api/auth/login', (req, res) => {
   if (roomId && isVipOnlyRoom(roomId) && !isVipOrStaffRank(found.rank)) {
     return res.status(403).json({
       error: '🔒 VIP & Yetkili Toplantı Odasına yalnızca Yetkililer ve VIP Üyeler girebilir! Lütfen başka bir oda seçin.'
+    });
+  }
+
+  // Block duplicate login from another browser/tab (same account OR same IP address)
+  const clientIp = getRealClientIp(req);
+  const alreadyOnline = Array.from(activeSockets.values()).some(
+    u => u.id !== 'u-root' && (u.id === found.id || (clientIp && u.realIp && u.realIp === clientIp))
+  );
+  if (alreadyOnline) {
+    return res.status(409).json({
+      error: '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
     });
   }
 
@@ -1589,7 +1619,7 @@ io.on('connection', (socket) => {
         const found = db.presetUsers.find(u => u.id === payload.userId);
         if (found) {
           if (payload.roomId) found.roomId = payload.roomId;
-          userObj = { ...found, socketId: socket.id };
+          userObj = { ...found, socketId: socket.id, realIp: getRealClientIp(socket.handshake) };
         }
       }
     } else if (mode === 'guest') {

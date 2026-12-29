@@ -1517,18 +1517,28 @@ function updateContextMenuFriendState(targetId) {
   document.querySelectorAll('#user-context-menu .ucm-friend-only-btn').forEach((btn) => {
     const isWallBtn = btn.id === 'ucm-wall-btn';
     if (isSelf) {
-      btn.style.display = isWallBtn ? '' : 'none';
+      if (isWallBtn) {
+        btn.style.removeProperty('display');
+      } else {
+        btn.style.setProperty('display', 'none', 'important');
+      }
       btn.classList.toggle('ucm-locked', false);
       const note = btn.querySelector('.ucm-friend-note');
-      if (note) note.style.display = 'none';
+      if (note) note.style.setProperty('display', 'none', 'important');
       return;
     }
-    btn.style.display = '';
+    btn.style.removeProperty('display');
     const canUse = isWallBtn ? (isFriend || isVipOrAdm) : (isFriend || isAdmin);
     const hideNote = isWallBtn ? isVipOrAdm : isAdmin;
     btn.classList.toggle('ucm-locked', !canUse);
     const note = btn.querySelector('.ucm-friend-note');
-    if (note) note.style.display = hideNote ? 'none' : '';
+    if (note) {
+      if (hideNote) {
+        note.style.setProperty('display', 'none', 'important');
+      } else {
+        note.style.removeProperty('display');
+      }
+    }
   });
 
   const toggleBtn = document.getElementById('ucm-friend-toggle-btn');

@@ -3814,6 +3814,15 @@ function hideLandingScreen() {
 function showLandingScreen() {
   document.getElementById('landing-screen')?.classList.remove('hidden');
   renderLandingPageData();
+  if (typeof showLandingAlert === 'function') {
+    showLandingAlert('🚪 Sesli sohbetten çıkış yapıldı.', 'success');
+  }
+  if (typeof showToast === 'function') {
+    showToast('🚪 Sesli sohbetten çıkış yapıldı.');
+  }
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'turkuaz-chat-logout' }, '*');
+  }
 }
 
 function selectRoomFromLanding(roomId) {

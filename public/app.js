@@ -47,12 +47,13 @@ window.addEventListener('DOMContentLoaded', () => {
     socket.emit('user:login', {
       mode: restoredSession.mode || 'preset',
       userId: restoredSession.userId,
-      roomId: restoredSession.roomId || 'tek-oturma-odasi'
+      roomId: restoredSession.roomId || 'tek-oturma-odasi',
+      isPreview: false
     });
     hideLandingScreen();
   } else {
     // Log in as Root preview by default
-    socket.emit('user:login', { mode: 'preset', userId: 'u-root' });
+    socket.emit('user:login', { mode: 'preset', userId: 'u-root', isPreview: true });
   }
 
   // Start the live countdown on the blue policy box ("4 saat, 2 dakika, 10 saniye")
@@ -170,6 +171,11 @@ socket.on('block:state', ({ blockedUsers }) => {
 
 socket.on('toast:success', (msg) => showToast(msg));
 socket.on('toast:info', (msg) => showToast(msg));
+socket.on('auth:blocked', (msg) => {
+  showLandingScreen();
+  if (typeof showLandingAlert === 'function') showLandingAlert(msg, 'error');
+  showToast(msg);
+});
 
 socket.on('state:settings', (newSettings) => {
   state.settings = newSettings;

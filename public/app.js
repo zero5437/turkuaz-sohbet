@@ -1516,6 +1516,14 @@ function updateContextMenuFriendState(targetId) {
 
   document.querySelectorAll('#user-context-menu .ucm-friend-only-btn').forEach((btn) => {
     const isWallBtn = btn.id === 'ucm-wall-btn';
+    if (isSelf) {
+      btn.style.display = isWallBtn ? '' : 'none';
+      btn.classList.toggle('ucm-locked', false);
+      const note = btn.querySelector('.ucm-friend-note');
+      if (note) note.style.display = 'none';
+      return;
+    }
+    btn.style.display = '';
     const canUse = isWallBtn ? (isFriend || isVipOrAdm) : (isFriend || isAdmin);
     const hideNote = isWallBtn ? isVipOrAdm : isAdmin;
     btn.classList.toggle('ucm-locked', !canUse);
@@ -1574,7 +1582,9 @@ function openUserContextMenu(event, userId) {
 
   const selfRank = state.self?.rank || 'member';
   const rankInfo = state.ranks?.[selfRank];
+  const isSelfTarget = state.self && state.self.id === target.id;
   const canModerate = Boolean(
+    !isSelfTarget &&
     (rankInfo?.canMod || rankInfo?.isAdmin || ['root', 'owner', 'superadmin', 'operator', 'dj'].includes(selfRank)) &&
     !isTargetProtectedUser(target)
   );

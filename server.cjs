@@ -1375,12 +1375,23 @@ app.post('/api/auth/login', (req, res) => {
     password: '123'
   };
 
+  const clientIp = getRealClientIp(req);
+  const isDuplicateLogin = (targetId) =>
+    Array.from(activeSockets.values()).some(
+      u => !u.isPreview && (u.id === targetId || (clientIp && u.realIp && u.realIp === clientIp))
+    );
+
   const rootPass = rootProfile.password || '123';
   if (
     (cleanName.toLowerCase() === 'root' ||
       cleanName.toLowerCase() === (rootProfile.username || 'zero').toLowerCase()) &&
     (cleanPass === rootPass || cleanPass === '123' || cleanPass === 'admin123')
   ) {
+    if (isDuplicateLogin(rootProfile.id)) {
+      return res.status(409).json({
+        error: '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
+      });
+    }
     if (roomId) rootProfile.roomId = roomId;
     return res.json({ ok: true, user: rootProfile });
   }
@@ -1405,11 +1416,7 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   // Block duplicate login from another browser/tab (same account OR same IP address)
-  const clientIp = getRealClientIp(req);
-  const alreadyOnline = Array.from(activeSockets.values()).some(
-    u => u.id !== 'u-root' && (u.id === found.id || (clientIp && u.realIp && u.realIp === clientIp))
-  );
-  if (alreadyOnline) {
+  if (isDuplicateLogin(found.id)) {
     return res.status(409).json({
       error: '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
     });
@@ -1605,7 +1612,9 @@ app.post('/api/admin/unban', (req, res) => {
 io.on('connection', (socket) => {
   // User joins or switches identity (Root, DJFeRHaT, Guest, or Custom Login)
   socket.on('user:login', (payload = {}) => {
-    const mode = payload.mode || 'root'; // default starts as 'Root' like the screenshot, with instant switch to Guest or any account!
+    const mode = payload.mode || 'root';
+    const isPreview = Boolean(payload.isPreview);
+    const socketIp = getRealClientIp(socket.handshake);
     let userObj;
 
     if (mode === 'preset' && payload.userId) {
@@ -1613,13 +1622,15 @@ io.on('connection', (socket) => {
         userObj = {
           ...db.rootProfile,
           roomId: payload.roomId || db.rootProfile.roomId || 'tek-oturma-odasi',
-          socketId: socket.id
+          socketId: socket.id,
+          realIp: socketIp,
+          isPreview
         };
       } else {
         const found = db.presetUsers.find(u => u.id === payload.userId);
         if (found) {
           if (payload.roomId) found.roomId = payload.roomId;
-          userObj = { ...found, socketId: socket.id, realIp: getRealClientIp(socket.handshake) };
+          userObj = { ...found, socketId: socket.id, realIp: socketIp, isPreview };
         }
       }
     } else if (mode === 'guest') {
@@ -1635,6 +1646,8 @@ io.on('connection', (socket) => {
         isDefaultGuestAvatar: true,
         roomId: payload.roomId || 'tek-oturma-odasi',
         handRaised: false,
+        realIp: socketIp,
+        isPreview: false,
         onAir: false,
         isMobile: false,
         camOn: false,
@@ -1687,6 +1700,26 @@ io.on('connection', (socket) => {
         onMicQueue: false
       };
       userObj = { ...rootPreset, socketId: socket.id };
+    }
+
+    if (!userObj.realIp) userObj.realIp = socketIp;
+    if (typeof userObj.isPreview === 'undefined') userObj.isPreview = isPreview;
+
+    // Block duplicate login on socket level too (covers Guest, Root, Member, and same-IP 2nd browser)
+    if (!userObj.isPreview) {
+      const duplicateSocket = Array.from(activeSockets.entries()).some(
+        ([sid, u]) =>
+          sid !== socket.id &&
+          !u.isPreview &&
+          (u.id === userObj.id || (socketIp && u.realIp && u.realIp === socketIp))
+      );
+      if (duplicateSocket) {
+        socket.emit(
+          'auth:blocked',
+          '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
+        );
+        return;
+      }
     }
 
     Object.assign(userObj, getUserLevelInfo(userObj.id));

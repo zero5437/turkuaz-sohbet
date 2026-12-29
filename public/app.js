@@ -546,12 +546,17 @@ function renderUsersList() {
   }
   for (const u of list) {
     const rankObj = state.ranks[u.rank] || state.ranks.guest || { stars: 0, type: 'none', color: '#94a3b8' };
+    const isAdminUser = Boolean(
+      rankObj.isAdmin ||
+      ['root', 'owner', 'superadmin', 'admin'].includes((u.rank || '').toLowerCase())
+    );
+    const adminRingClass = isAdminUser ? ' admin-avatar-ring' : '';
 
     // Avatar rendering (Mobildetek-646 uses the classic yellow/black/white default guest avatar in the screenshot)
     let avatarHtml = '';
     if (u.isDefaultGuestAvatar) {
       avatarHtml = `
-        <div class="guest-default-avatar">
+        <div class="guest-default-avatar${adminRingClass}">
           <svg viewBox="0 0 64 64" width="44" height="44">
             <circle cx="32" cy="22" r="12" fill="#3f2e21"/>
             <path d="M12 58c0-11 9-18 20-18s20 7 20 18" fill="#111827"/>
@@ -559,7 +564,7 @@ function renderUsersList() {
         </div>
       `;
     } else {
-      avatarHtml = `<img class="user-avatar-img" src="${escapeHtml(u.avatar)}" alt="${escapeHtml(u.username)}" />`;
+      avatarHtml = `<img class="user-avatar-img${adminRingClass}" src="${escapeHtml(u.avatar)}" alt="${escapeHtml(u.username)}" />`;
     }
 
     // Status icons on top-right of user row: Mobile (📱), Red Cam (📹), Red Muted Mic (🔇)

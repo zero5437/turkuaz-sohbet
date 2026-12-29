@@ -1917,6 +1917,78 @@ io.on('connection', (socket) => {
     io.emit('state:users', getAllUsers());
   });
 
+  // Private Voice / Video Call Invite -> Accept / Reject
+  socket.on('call:invite', ({ toUserId, mode }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId) return;
+    const target = findAnyUserProfileById(toUserId);
+    if (!target) {
+      socket.emit('toast:error', 'Kullanıcı bulunamadı.');
+      return;
+    }
+    if (isBlockedBy(target.id, sender.id) || isBlockedBy(sender.id, target.id)) {
+      socket.emit('toast:error', '🚫 Engelleme nedeniyle bu kullanıcıyı arayamazsınız.');
+      return;
+    }
+    let delivered = false;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === target.id) {
+        io.to(sid).emit('call:incoming', {
+          fromId: sender.id,
+          fromName: sender.username,
+          fromAvatar: sender.avatar,
+          mode: mode === 'video' ? 'video' : 'audio'
+        });
+        delivered = true;
+      }
+    }
+    if (!delivered) {
+      socket.emit('toast:info', '⚠️ Kullanıcı şu an çevrimiçi değil.');
+    }
+  });
+
+  socket.on('call:accept', ({ toUserId, mode }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('call:accepted', {
+          fromId: sender.id,
+          fromName: sender.username,
+          fromAvatar: sender.avatar,
+          mode: mode === 'video' ? 'video' : 'audio'
+        });
+      }
+    }
+  });
+
+  socket.on('call:reject', ({ toUserId, mode }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('call:rejected', {
+          fromId: sender.id,
+          fromName: sender.username,
+          mode: mode === 'video' ? 'video' : 'audio'
+        });
+      }
+    }
+  });
+
+  socket.on('call:end', ({ toUserId }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('call:ended', {
+          fromId: sender.id,
+          fromName: sender.username
+        });
+      }
+    }
+  });
+
   // Private Message (Özel Mesaj)
   socket.on('pm:send', ({ toUserId, text }) => {
     const sender = activeSockets.get(socket.id);

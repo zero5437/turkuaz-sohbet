@@ -4326,6 +4326,7 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="mdqm-btn-grid">
         <button type="button" class="mdqm-btn mdqm-wall" onclick="toggleMobileSidebar(false); if(typeof openProfileWallModal==='function') openProfileWallModal(state.self?.id);">📱 Profil &amp; Duvar</button>
+        <button type="button" class="mdqm-btn mdqm-sec" onclick="if(typeof switchSidebarTab==='function') switchSidebarTab('settings'); setTimeout(()=>{ document.getElementById('self-security-card')?.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);">🔒 Güvenlik / Şifre</button>
         <button type="button" class="mdqm-btn mdqm-logout" onclick="toggleMobileSidebar(false); showLandingScreen();">🚪 Çıkış Yap</button>
       </div>
     `;

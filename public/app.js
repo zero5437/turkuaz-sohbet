@@ -4271,7 +4271,6 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="mdqm-btn-grid">
         <button type="button" class="mdqm-btn mdqm-wall" onclick="toggleMobileSidebar(false); if(typeof openProfileWallModal==='function') openProfileWallModal(state.self?.id);">📱 Profil &amp; Duvar</button>
-        <button type="button" class="mdqm-btn mdqm-okey" onclick="toggleMobileSidebar(false); if(typeof openOkeyModal==='function') openOkeyModal();">🎲 Canlı Okey</button>
         <button type="button" class="mdqm-btn mdqm-logout" onclick="toggleMobileSidebar(false); showLandingScreen();">🚪 Çıkış Yap</button>
       </div>
     `;

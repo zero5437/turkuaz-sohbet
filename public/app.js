@@ -1945,13 +1945,19 @@ async function activatePrivateCallMedia(mode, targetName) {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: mode === 'video',
-      audio: true
+      audio: { echoCancellation: true, noiseSuppression: true }
     });
     state.privateCallStream = stream;
     const localVid = document.getElementById('pm-local-video');
     if (localVid) localVid.srcObject = stream;
   } catch (e) {
-    showToast('⚠️ Kamera veya mikrofon izni alınamadı.');
+    if (e && e.name === 'NotFoundError') {
+      showToast('⚠️ Cihazınızda mikrofon/kamera bulunamadı.');
+    } else if (e && e.name === 'NotReadableError') {
+      showToast('⚠️ Mikrofon başka bir uygulama tarafından kullanılıyor.');
+    } else {
+      showToast('⚠️ Mikrofon izni verilmedi! Tarayıcı adres çubuğundaki kilit/ayar simgesinden Mikrofon iznini "İzin Ver" yapın.');
+    }
   }
 
   showToast(`📞 ${targetName || ''} ile özel ${mode === 'video' ? 'kameralı' : 'sesli'} görüşme başladı.`);

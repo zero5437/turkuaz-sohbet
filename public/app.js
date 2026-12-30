@@ -3988,13 +3988,25 @@ function hideLandingAlert() {
   document.getElementById('lp-auth-alert')?.classList.add('hidden');
 }
 
+function updateMobileEdgeHandlesVisibility() {
+  const landing = document.getElementById('landing-screen');
+  const isLandingVisible = landing && !landing.classList.contains('hidden');
+  document.querySelectorAll('.mobile-edge-handle').forEach((el) => {
+    el.style.visibility = isLandingVisible ? 'hidden' : 'visible';
+    el.style.pointerEvents = isLandingVisible ? 'none' : 'auto';
+  });
+}
+
 function hideLandingScreen() {
   document.getElementById('landing-screen')?.classList.add('hidden');
+  updateMobileEdgeHandlesVisibility();
 }
 
 function showLandingScreen() {
   try { sessionStorage.removeItem('turkuaz_chat_session'); } catch (e) {}
   document.getElementById('landing-screen')?.classList.remove('hidden');
+  toggleMobileSidebar(false);
+  updateMobileEdgeHandlesVisibility();
   renderLandingPageData();
   if (typeof showLandingAlert === 'function') {
     showLandingAlert('🚪 Sesli sohbetten çıkış yapıldı.', 'success');
@@ -4201,6 +4213,17 @@ function openMobileDrawerSide(side) {
   const sidebar = document.querySelector('.left-sidebar');
   const backdrop = document.getElementById('mobile-sidebar-backdrop');
   if (!sidebar) return;
+
+  const isOpen = sidebar.classList.contains('mobile-open');
+  const isCurrentlyRight = sidebar.classList.contains('mobile-drawer-right');
+
+  // If already open on the same side, tapping the arrow again closes it!
+  if (isOpen && ((side === 'right' && isCurrentlyRight) || (side === 'left' && !isCurrentlyRight))) {
+    sidebar.classList.remove('mobile-open');
+    if (backdrop) backdrop.classList.remove('active');
+    return;
+  }
+
   if (side === 'right') {
     sidebar.classList.add('mobile-drawer-right');
     if (typeof switchSidebarTab === 'function') switchSidebarTab('users');
@@ -4234,6 +4257,7 @@ window.addEventListener('DOMContentLoaded', () => {
     rightBtn.onclick = () => openMobileDrawerSide('right');
     document.body.appendChild(rightBtn);
   }
+  updateMobileEdgeHandlesVisibility();
 });
 
 

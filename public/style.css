@@ -6194,7 +6194,7 @@ button, input, select {
     position: fixed;
     top: 46%;
     transform: translateY(-50%);
-    z-index: 950;
+    z-index: 2500 !important;
     width: 28px;
     height: 48px;
     border: 1px solid rgba(14, 165, 233, 0.35);

@@ -2081,6 +2081,61 @@ function saveOwnProfile() {
   showToast('✅ Profil bilgileriniz güncellendi.');
 }
 
+function showSecurityMsg(text, isError) {
+  const box = document.getElementById('self-security-msg');
+  if (!box) return;
+  box.textContent = text;
+  box.style.display = 'block';
+  box.style.background = isError ? '#fef2f2' : '#ecfdf5';
+  box.style.color = isError ? '#b91c1c' : '#047857';
+  box.style.border = isError ? '1px solid #fecaca' : '1px solid #a7f3d0';
+}
+
+function saveOwnSecurity() {
+  const email = (document.getElementById('self-email-input')?.value || '').trim();
+  const currentPassword = (document.getElementById('self-current-pass-input')?.value || '').trim();
+  const newPassword = (document.getElementById('self-new-pass-input')?.value || '').trim();
+  const confirmPassword = (document.getElementById('self-confirm-pass-input')?.value || '').trim();
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showSecurityMsg('⚠️ Lütfen geçerli bir e-posta adresi girin.', true);
+    return;
+  }
+
+  if (newPassword || confirmPassword) {
+    if (!currentPassword) {
+      showSecurityMsg('⚠️ Şifre değiştirmek için mevcut şifrenizi girmelisiniz.', true);
+      return;
+    }
+    if (newPassword.length < 4) {
+      showSecurityMsg('⚠️ Yeni şifre en az 4 karakter olmalıdır.', true);
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showSecurityMsg('⚠️ Yeni şifre ve tekrarı eşleşmiyor.', true);
+      return;
+    }
+  } else if (!email) {
+    showSecurityMsg('⚠️ Lütfen e-posta adresi veya yeni şifre girin.', true);
+    return;
+  }
+
+  socket.emit('profile:security_update', { email, currentPassword, newPassword });
+}
+
+socket.on('profile:security_result', ({ ok, message }) => {
+  showSecurityMsg(message || (ok ? '✅ Güncellendi.' : '⚠️ Hata oluştu.'), !ok);
+  showToast(message || (ok ? '✅ Güvenlik bilgileriniz güncellendi.' : '⚠️ Hata oluştu.'));
+  if (ok) {
+    const c = document.getElementById('self-current-pass-input');
+    const n = document.getElementById('self-new-pass-input');
+    const cf = document.getElementById('self-confirm-pass-input');
+    if (c) c.value = '';
+    if (n) n.value = '';
+    if (cf) cf.value = '';
+  }
+});
+
 // ==================== EMOJI, STICKERS & ATTACHMENTS ====================
 function toggleEmojiPopover(e) {
   e.stopPropagation();
@@ -4286,6 +4341,10 @@ window.addEventListener('DOMContentLoaded', () => {
       const el = document.getElementById('mdqm-username');
       if (el && state.self) {
         el.textContent = `👤 ${state.self.username || 'Kullanıcı'}`;
+      }
+      const emailEl = document.getElementById('self-email-input');
+      if (emailEl && state.self && !emailEl.value && state.self.email) {
+        emailEl.value = state.self.email;
       }
     };
   }

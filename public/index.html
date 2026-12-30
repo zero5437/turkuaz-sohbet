@@ -428,6 +428,20 @@
             <input type="text" id="self-avatar-input" class="s-input" placeholder="https://..." />
             <button class="s-save-btn" onclick="saveOwnProfile()">Profilimi Güncelle</button>
           </div>
+
+          <div class="settings-card" id="self-security-card">
+            <h4>🔒 Güvenlik (E-posta &amp; Şifre)</h4>
+            <label>E-posta Adresi:</label>
+            <input type="email" id="self-email-input" class="s-input" placeholder="ornek@mail.com" autocomplete="email" />
+            <label>Mevcut Şifre:</label>
+            <input type="password" id="self-current-pass-input" class="s-input" placeholder="Mevcut şifreniz" autocomplete="current-password" />
+            <label>Yeni Şifre (En az 4 karakter):</label>
+            <input type="password" id="self-new-pass-input" class="s-input" placeholder="Değiştirmek istemiyorsanız boş bırakın" autocomplete="new-password" />
+            <label>Yeni Şifre (Tekrar):</label>
+            <input type="password" id="self-confirm-pass-input" class="s-input" placeholder="Yeni şifrenizi tekrar girin" autocomplete="new-password" />
+            <div id="self-security-msg" style="display:none;font-size:12px;font-weight:700;padding:7px 9px;border-radius:8px;margin-bottom:8px;"></div>
+            <button type="button" class="s-save-btn" onclick="saveOwnSecurity()" style="background:linear-gradient(135deg,#0284c7,#0d9488);">🔒 Güvenlik Bilgilerini Kaydet</button>
+          </div>
         </div>
       </div>
     </aside>

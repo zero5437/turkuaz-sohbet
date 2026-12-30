@@ -4197,6 +4197,45 @@ function toggleMobileSidebar(forceState) {
   if (backdrop) backdrop.classList.toggle('active', shouldOpen);
 }
 
+function openMobileDrawerSide(side) {
+  const sidebar = document.querySelector('.left-sidebar');
+  const backdrop = document.getElementById('mobile-sidebar-backdrop');
+  if (!sidebar) return;
+  if (side === 'right') {
+    sidebar.classList.add('mobile-drawer-right');
+    if (typeof switchSidebarTab === 'function') switchSidebarTab('users');
+  } else {
+    sidebar.classList.remove('mobile-drawer-right');
+    if (typeof switchSidebarTab === 'function') switchSidebarTab('rooms');
+  }
+  sidebar.classList.add('mobile-open');
+  if (backdrop) backdrop.classList.add('active');
+}
+
+// Inject mobile-only left (Odalar) & right (Oda Kişileri) edge handles
+window.addEventListener('DOMContentLoaded', () => {
+  if (!document.getElementById('mobile-left-rooms-handle')) {
+    const leftBtn = document.createElement('button');
+    leftBtn.id = 'mobile-left-rooms-handle';
+    leftBtn.type = 'button';
+    leftBtn.className = 'mobile-edge-handle mobile-edge-left';
+    leftBtn.title = 'Odalar';
+    leftBtn.innerHTML = '&#8250;';
+    leftBtn.onclick = () => openMobileDrawerSide('left');
+    document.body.appendChild(leftBtn);
+  }
+  if (!document.getElementById('mobile-right-users-handle')) {
+    const rightBtn = document.createElement('button');
+    rightBtn.id = 'mobile-right-users-handle';
+    rightBtn.type = 'button';
+    rightBtn.className = 'mobile-edge-handle mobile-edge-right';
+    rightBtn.title = 'Oda Kişileri';
+    rightBtn.innerHTML = '&#8249;';
+    rightBtn.onclick = () => openMobileDrawerSide('right');
+    document.body.appendChild(rightBtn);
+  }
+});
+
 
 // ==================== OKEY UNIFIED MOUSE & TOUCH DRAG ENGINE (DRAW, SORT & DISCARD) ====================
 const okeyDrag = {

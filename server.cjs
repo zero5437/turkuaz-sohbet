@@ -997,12 +997,11 @@ function scheduleBotTurnIfNeeded(table) {
       table.discards[seatIdx].push(discarded);
     }
 
-    // 3. Check if Bot completed a winning hand!
-    const strongTiles = hand.filter(t => scoreTileInHand(t, hand) >= 3).length;
+    // 3. Check if Bot completed a winning hand (realistic pace: never early in the round!)
+    const strongTiles = hand.filter(t => scoreTileInHand(t, hand) >= 6).length;
     const botCanWin =
-      strongTiles >= 13 ||
-      (table.deck.length <= 24 && strongTiles >= 11) ||
-      (table.deck.length <= 10 && strongTiles >= 9);
+      (table.deck.length <= 22 && strongTiles >= 13 && Math.random() < 0.2) ||
+      (table.deck.length <= 8 && strongTiles >= 11 && Math.random() < 0.35);
 
     if (botCanWin) {
       table.status = 'finished';

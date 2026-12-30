@@ -6813,36 +6813,36 @@ button, input, select {
     height: 20px !important;
   }
 
-  /* Keep top & bottom player badges cleanly separated from center tiles */
+  /* Keep top & bottom player badges centered face-to-face without touching center tiles */
   .okey-seat-box.seat-top {
-    top: 3px !important;
-    left: 10px !important;
-    transform: none !important;
+    top: 2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
   }
 
   .okey-seat-box.seat-bottom {
-    bottom: 3px !important;
-    left: 10px !important;
-    transform: none !important;
+    bottom: 2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
   }
 
   .okey-seat-box.seat-left {
-    left: 10px !important;
+    left: 8px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
   }
 
   .okey-seat-box.seat-right {
-    right: 10px !important;
+    right: 8px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
   }
 
-  /* Slightly scale center deck & discard zones so nothing ever overlaps */
+  /* Scale center deck & discard zones down cleanly so centered players never overlap tiles */
   .okey-center-area,
   .okey-center-deck,
   .discard-zone {
-    transform: scale(0.82);
+    transform: scale(0.68) !important;
   }
 
   .okey-rack-controls,
@@ -6878,4 +6878,16 @@ button, input, select {
     height: 42px !important;
     font-size: 15px !important;
   }
+}
+
+/* Always respect .hidden on Okey lobby & table views (fixes table showing under lobby on mobile) */
+.okey-lobby-view.hidden,
+.okey-table-view.hidden {
+  display: none !important;
+}
+
+.okey-lobby-view {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
 }

@@ -6494,12 +6494,143 @@ button, input, select {
     justify-content: center !important;
   }
 
-  /* Quick emoji/GIF bar compact & horizontally scrollable */
-  .chat-quick-emoji-gif-bar {
-    padding: 4px 8px !important;
+  /* ==================== MOBILE OKEY MODAL FULL-FIT FIX ==================== */
+  .okey-modal-overlay {
+    padding: 0 !important;
+    z-index: 3500 !important;
+  }
+
+  .okey-modal {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .okey-top-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    padding: 8px !important;
     gap: 6px !important;
+  }
+
+  .okey-top-bar .okey-brand h2 {
+    font-size: 13px !important;
+  }
+
+  .okey-top-bar .okey-brand span {
+    font-size: 11px !important;
+  }
+
+  .okey-top-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+
+  .okey-top-actions button {
+    flex: 1 1 auto !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    height: auto !important;
+  }
+
+  .okey-top-actions .okey-compact-btn {
+    display: none !important;
+  }
+
+  .okey-main-body,
+  .okey-table-view,
+  .okey-game-layout,
+  .okey-board-column {
+    padding: 4px !important;
+    gap: 8px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Put felt top controls above the table flow so they NEVER overlap players */
+  .okey-green-felt {
+    min-height: 310px !important;
+    padding: 8px 6px !important;
+    overflow: hidden !important;
+  }
+
+  .felt-top-controls {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin-bottom: 10px !important;
+    z-index: 20 !important;
+  }
+
+  .felt-top-controls .felt-ctrl-btn {
+    padding: 4px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Compact player seats so they don't collide on narrow phones */
+  .okey-seat-box {
+    padding: 4px 6px !important;
+    gap: 5px !important;
+    max-width: 115px !important;
+    font-size: 10px !important;
+  }
+
+  .okey-seat-box img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .okey-seat-box.seat-top {
+    top: 64px !important;
+  }
+
+  .okey-seat-box.seat-left {
+    left: 4px !important;
+    top: 56% !important;
+  }
+
+  .okey-seat-box.seat-right {
+    right: 4px !important;
+    top: 56% !important;
+  }
+
+  .okey-seat-box.seat-bottom {
+    bottom: 6px !important;
+  }
+
+  /* Fit all 14 wooden rack tiles cleanly on mobile screens */
+  .okey-rack-container,
+  .okey-wooden-rack {
+    padding: 6px 4px !important;
     overflow-x: auto !important;
-    flex-wrap: nowrap !important;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .okey-rack-row,
+  .rack-row {
+    gap: 2px !important;
+    justify-content: flex-start !important;
+  }
+
+  .okey-tile,
+  .rack-slot {
+    width: 23px !important;
+    min-width: 23px !important;
+    height: 36px !important;
+    font-size: 13px !important;
   }
 }

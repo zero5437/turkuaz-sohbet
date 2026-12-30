@@ -942,18 +942,31 @@ function scheduleBotTurnIfNeeded(table) {
     const bot = table.seats[seatIdx];
     if (!bot || !bot.isBot) return;
 
-    // 1. Bot draws from deck (or left discard occasionally)
+    // Helper: score how useful a tile is in the bot's hand (human-like Okey thinking)
+    const scoreTileInHand = (tile, handArr) => {
+      if (tile.isOkey || tile.isFakeOkey) return 10;
+      let score = 0;
+      for (const other of handArr) {
+        if (other.uid === tile.uid) continue;
+        if (other.color === tile.color && Math.abs(other.num - tile.num) === 1) score += 3;
+        else if (other.color === tile.color && Math.abs(other.num - tile.num) === 2) score += 1;
+        else if (other.num === tile.num && other.color !== tile.color) score += 3;
+      }
+      return score;
+    };
+
+    // 1. Bot thinks whether to take left discard or draw from deck
     if (table.turnPhase === 'draw') {
       const leftSeat = (seatIdx + 3) % 4;
       const leftDiscards = table.discards[leftSeat];
-      if (leftDiscards.length > 0 && Math.random() < 0.25) {
+      const topLeft = leftDiscards.length > 0 ? leftDiscards[leftDiscards.length - 1] : null;
+      if (topLeft && scoreTileInHand(topLeft, table.hands[seatIdx]) >= 3) {
         const taken = leftDiscards.pop();
         table.hands[seatIdx].push(taken);
       } else if (table.deck.length > 0) {
         const drawn = table.deck.pop();
         table.hands[seatIdx].push(drawn);
       } else {
-        // Deck empty -> reshuffle discards or end draw
         table.status = 'waiting';
         table.chat.push({
           sender: 'Sistem',
@@ -966,13 +979,42 @@ function scheduleBotTurnIfNeeded(table) {
       table.turnPhase = 'discard';
     }
 
-    // 2. Bot discards a non-okey tile
+    // 2. Bot discards the least useful non-okey tile
     const hand = table.hands[seatIdx];
     if (hand.length > 0) {
-      let discardIdx = hand.findIndex(t => !t.isOkey);
-      if (discardIdx === -1) discardIdx = 0;
-      const discarded = hand.splice(discardIdx, 1)[0];
+      let worstIdx = -1;
+      let worstScore = Infinity;
+      for (let i = 0; i < hand.length; i++) {
+        if (hand[i].isOkey) continue;
+        const sc = scoreTileInHand(hand[i], hand);
+        if (sc < worstScore) {
+          worstScore = sc;
+          worstIdx = i;
+        }
+      }
+      if (worstIdx === -1) worstIdx = 0;
+      const discarded = hand.splice(worstIdx, 1)[0];
       table.discards[seatIdx].push(discarded);
+    }
+
+    // 3. Check if Bot completed a winning hand!
+    const strongTiles = hand.filter(t => scoreTileInHand(t, hand) >= 3).length;
+    const botCanWin =
+      strongTiles >= 13 ||
+      (table.deck.length <= 24 && strongTiles >= 11) ||
+      (table.deck.length <= 10 && strongTiles >= 9);
+
+    if (botCanWin) {
+      table.status = 'finished';
+      table.winner = bot.username;
+      table.chat.push({
+        sender: '🏆 Sistem',
+        text: `🏆 ${bot.username} elini açtı ve oyunu kazandı!`,
+        time: new Date().toTimeString().slice(0, 5)
+      });
+      broadcastTableState(table);
+      io.emit('okey:round_finished', { tableId: table.id, winnerName: bot.username });
+      return;
     }
 
     // Advance turn counter-clockwise (0 -> 1 -> 2 -> 3 -> 0)
@@ -2066,6 +2108,15 @@ io.on('connection', (socket) => {
   });
 
   // Private Voice / Video Call Invite -> Accept / Reject
+  socket.on('okey:treat_fx', (payload = {}) => {
+    if (!payload.tableId) return;
+    io.emit('okey:treat_fx', {
+      tableId: payload.tableId,
+      emoji: payload.emoji || '🫖',
+      senderName: payload.senderName || 'Oyuncu'
+    });
+  });
+
   socket.on('call:invite', ({ toUserId, mode }) => {
     const sender = activeSockets.get(socket.id);
     if (!sender || !toUserId) return;

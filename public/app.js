@@ -1936,6 +1936,51 @@ function updatePMBadge() {
   }
 }
 
+function closePrivatePeerConnection() {
+  if (state.privatePeerConnection) {
+    try { state.privatePeerConnection.close(); } catch (e) {}
+    state.privatePeerConnection = null;
+  }
+  const remoteVid = document.getElementById('pm-remote-video');
+  if (remoteVid) remoteVid.srcObject = null;
+}
+
+function createPrivatePeerConnection(peerUserId) {
+  closePrivatePeerConnection();
+  const pc = new RTCPeerConnection({
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' }
+    ]
+  });
+
+  if (state.privateCallStream) {
+    state.privateCallStream.getTracks().forEach((track) => {
+      pc.addTrack(track, state.privateCallStream);
+    });
+  }
+
+  pc.ontrack = (event) => {
+    const remoteVid = document.getElementById('pm-remote-video');
+    if (remoteVid && event.streams && event.streams[0]) {
+      remoteVid.srcObject = event.streams[0];
+      remoteVid.muted = false;
+      remoteVid.volume = 1;
+      remoteVid.play().catch(() => {});
+    }
+  };
+
+  pc.onicecandidate = (event) => {
+    if (event.candidate && peerUserId) {
+      socket.emit('webrtc:ice', { toUserId: peerUserId, candidate: event.candidate });
+    }
+  };
+
+  state.privatePeerConnection = pc;
+  return pc;
+}
+
 async function activatePrivateCallMedia(mode, targetName) {
   const stage = document.getElementById('pm-call-stage');
   if (stage) stage.classList.remove('hidden');
@@ -2037,6 +2082,40 @@ socket.on('call:accepted', async (data) => {
   state.pendingOutgoingCall = null;
   state.activePrivateCallPeerId = data.fromId;
   await activatePrivateCallMedia(data.mode, data.fromName);
+  try {
+    const pc = createPrivatePeerConnection(data.fromId);
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    socket.emit('webrtc:offer', { toUserId: data.fromId, offer, mode: data.mode });
+  } catch (e) {
+    showToast('⚠️ Ses/görüntü bağlantısı kurulamadı.');
+  }
+});
+
+socket.on('webrtc:offer', async ({ fromId, offer }) => {
+  try {
+    const pc = createPrivatePeerConnection(fromId);
+    await pc.setRemoteDescription(new RTCSessionDescription(offer));
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    socket.emit('webrtc:answer', { toUserId: fromId, answer });
+  } catch (e) {}
+});
+
+socket.on('webrtc:answer', async ({ answer }) => {
+  try {
+    if (state.privatePeerConnection && answer) {
+      await state.privatePeerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+    }
+  } catch (e) {}
+});
+
+socket.on('webrtc:ice', async ({ candidate }) => {
+  try {
+    if (state.privatePeerConnection && candidate) {
+      await state.privatePeerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+    }
+  } catch (e) {}
 });
 
 socket.on('call:rejected', (data) => {
@@ -2053,6 +2132,7 @@ socket.on('call:rejected', (data) => {
 
 socket.on('call:ended', (data) => {
   hideIncomingPrivateCallModal();
+  closePrivatePeerConnection();
   state.pendingOutgoingCall = null;
   state.activePrivateCallPeerId = null;
   const stage = document.getElementById('pm-call-stage');
@@ -2069,6 +2149,7 @@ function stopPrivateCall() {
   if (peerId) {
     socket.emit('call:end', { toUserId: peerId });
   }
+  closePrivatePeerConnection();
   state.pendingOutgoingCall = null;
   state.activePrivateCallPeerId = null;
   const stage = document.getElementById('pm-call-stage');

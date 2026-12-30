@@ -1417,23 +1417,12 @@ app.post('/api/auth/login', (req, res) => {
     password: '123'
   };
 
-  const clientIp = getRealClientIp(req);
-  const isDuplicateLogin = (targetId) =>
-    Array.from(activeSockets.values()).some(
-      u => !u.isPreview && (u.id === targetId || (clientIp && u.realIp && u.realIp === clientIp))
-    );
-
   const rootPass = rootProfile.password || '123';
   if (
     (cleanName.toLowerCase() === 'root' ||
       cleanName.toLowerCase() === (rootProfile.username || 'zero').toLowerCase()) &&
     (cleanPass === rootPass || cleanPass === '123' || cleanPass === 'admin123')
   ) {
-    if (isDuplicateLogin(rootProfile.id)) {
-      return res.status(409).json({
-        error: '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
-      });
-    }
     if (roomId) rootProfile.roomId = roomId;
     return res.json({ ok: true, user: rootProfile });
   }
@@ -1454,13 +1443,6 @@ app.post('/api/auth/login', (req, res) => {
   if (roomId && isVipOnlyRoom(roomId) && !isVipOrStaffRank(found.rank)) {
     return res.status(403).json({
       error: '🔒 VIP & Yetkili Toplantı Odasına yalnızca Yetkililer ve VIP Üyeler girebilir! Lütfen başka bir oda seçin.'
-    });
-  }
-
-  // Block duplicate login from another browser/tab (same account OR same IP address)
-  if (isDuplicateLogin(found.id)) {
-    return res.status(409).json({
-      error: '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
     });
   }
 
@@ -1747,32 +1729,6 @@ io.on('connection', (socket) => {
     if (!userObj.realIp) userObj.realIp = socketIp;
     if (typeof userObj.isPreview === 'undefined') userObj.isPreview = isPreview;
     userObj.tabId = payload.tabId || '';
-
-    // Allow F5 refresh in the same tab (same tabId): cleanly remove the stale socket from the same tab
-    if (!userObj.isPreview && userObj.tabId) {
-      for (const [sid, u] of activeSockets.entries()) {
-        if (sid !== socket.id && u.tabId && u.tabId === userObj.tabId) {
-          activeSockets.delete(sid);
-        }
-      }
-    }
-
-    // Block duplicate login on socket level too (covers Guest, Root, Member, and same-IP 2nd browser)
-    if (!userObj.isPreview) {
-      const duplicateSocket = Array.from(activeSockets.entries()).some(
-        ([sid, u]) =>
-          sid !== socket.id &&
-          !u.isPreview &&
-          (u.id === userObj.id || (socketIp && u.realIp && u.realIp === socketIp))
-      );
-      if (duplicateSocket) {
-        socket.emit(
-          'auth:blocked',
-          '⚠️ Hesabınız zaten odada! Aynı IP adresinden veya ikinci bir tarayıcıdan giriş yapamazsınız.'
-        );
-        return;
-      }
-    }
 
     Object.assign(userObj, getUserLevelInfo(userObj.id));
     activeSockets.set(socket.id, userObj);
@@ -2184,6 +2140,37 @@ io.on('connection', (socket) => {
           fromId: sender.id,
           fromName: sender.username
         });
+      }
+    }
+  });
+
+  // WebRTC Signaling Relay for Real 2-Way Voice & Video Calls
+  socket.on('webrtc:offer', ({ toUserId, offer, mode }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId || !offer) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('webrtc:offer', { fromId: sender.id, offer, mode });
+      }
+    }
+  });
+
+  socket.on('webrtc:answer', ({ toUserId, answer }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId || !answer) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('webrtc:answer', { fromId: sender.id, answer });
+      }
+    }
+  });
+
+  socket.on('webrtc:ice', ({ toUserId, candidate }) => {
+    const sender = activeSockets.get(socket.id);
+    if (!sender || !toUserId || !candidate) return;
+    for (const [sid, u] of activeSockets.entries()) {
+      if (u.id === toUserId) {
+        io.to(sid).emit('webrtc:ice', { fromId: sender.id, candidate });
       }
     }
   });

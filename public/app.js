@@ -35,7 +35,21 @@ let state = {
 };
 
 // ==================== INITIALIZATION ====================
+function getOrCreateChatTabId() {
+  try {
+    let tid = sessionStorage.getItem('turkuaz_chat_tab_id');
+    if (!tid) {
+      tid = 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+      sessionStorage.setItem('turkuaz_chat_tab_id', tid);
+    }
+    return tid;
+  } catch (e) {
+    return 'tab-fallback';
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  const tabId = getOrCreateChatTabId();
   // Restore previous chat session on F5 refresh so user stays in chat instead of landing page
   let restoredSession = null;
   try {
@@ -48,12 +62,13 @@ window.addEventListener('DOMContentLoaded', () => {
       mode: restoredSession.mode || 'preset',
       userId: restoredSession.userId,
       roomId: restoredSession.roomId || 'tek-oturma-odasi',
-      isPreview: false
+      isPreview: false,
+      tabId
     });
     hideLandingScreen();
   } else {
     // Log in as Root preview by default
-    socket.emit('user:login', { mode: 'preset', userId: 'u-root', isPreview: true });
+    socket.emit('user:login', { mode: 'preset', userId: 'u-root', isPreview: true, tabId });
   }
 
   // Start the live countdown on the blue policy box ("4 saat, 2 dakika, 10 saniye")
@@ -172,7 +187,9 @@ socket.on('block:state', ({ blockedUsers }) => {
 socket.on('toast:success', (msg) => showToast(msg));
 socket.on('toast:info', (msg) => showToast(msg));
 socket.on('auth:blocked', (msg) => {
-  showLandingScreen();
+  try { sessionStorage.removeItem('turkuaz_chat_session'); } catch (e) {}
+  document.getElementById('landing-screen')?.classList.remove('hidden');
+  renderLandingPageData();
   if (typeof showLandingAlert === 'function') showLandingAlert(msg, 'error');
   showToast(msg);
 });
@@ -4056,7 +4073,9 @@ async function handleLandingMemberLogin(e) {
     socket.emit('user:login', {
       mode: 'preset',
       userId: data.user.id,
-      roomId
+      roomId,
+      isPreview: false,
+      tabId: getOrCreateChatTabId()
     });
 
     hideLandingScreen();
@@ -4122,7 +4141,9 @@ async function handleLandingMemberRegister(e) {
     socket.emit('user:login', {
       mode: 'preset',
       userId: data.user.id,
-      roomId
+      roomId,
+      isPreview: false,
+      tabId: getOrCreateChatTabId()
     });
 
     hideLandingScreen();

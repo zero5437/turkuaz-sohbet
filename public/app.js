@@ -2644,7 +2644,32 @@ function openOkeyModal() {
   }
 }
 
+async function tryLockOkeyLandscape() {
+  if (window.innerWidth > 900) return;
+  try {
+    const el = document.getElementById('okey-modal-overlay') || document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) {
+      await el.requestFullscreen().catch(() => {});
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape').catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function tryUnlockOkeyLandscape() {
+  try {
+    if (screen.orientation && screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+}
+
 function returnToVoiceChatFromOkey() {
+  tryUnlockOkeyLandscape();
   const isOkeyPage = new URLSearchParams(window.location.search).get('okey') === '1';
   if (isOkeyPage) {
     window.close();
@@ -2702,6 +2727,7 @@ function showOkeyLobbyView(focusInput = false) {
 function showOkeyTableView() {
   document.getElementById('okey-lobby-view')?.classList.add('hidden');
   document.getElementById('okey-table-view')?.classList.remove('hidden');
+  tryLockOkeyLandscape();
   if (okeyState.activeTable) {
     document.getElementById('okey-current-table-title').textContent =
       `${okeyState.activeTable.name} • Hedef: ${okeyState.activeTable.targetScore} Puan`;

@@ -1704,6 +1704,16 @@ io.on('connection', (socket) => {
 
     if (!userObj.realIp) userObj.realIp = socketIp;
     if (typeof userObj.isPreview === 'undefined') userObj.isPreview = isPreview;
+    userObj.tabId = payload.tabId || '';
+
+    // Allow F5 refresh in the same tab (same tabId): cleanly remove the stale socket from the same tab
+    if (!userObj.isPreview && userObj.tabId) {
+      for (const [sid, u] of activeSockets.entries()) {
+        if (sid !== socket.id && u.tabId && u.tabId === userObj.tabId) {
+          activeSockets.delete(sid);
+        }
+      }
+    }
 
     // Block duplicate login on socket level too (covers Guest, Root, Member, and same-IP 2nd browser)
     if (!userObj.isPreview) {

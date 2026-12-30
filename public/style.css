@@ -6165,6 +6165,12 @@ button, input, select {
   background: linear-gradient(90deg, #0f766e, #d97706) !important;
 }
 
+/* Hide Rooms & Active Members sections on Voice Chat Landing Page */
+#lp-rooms-sec,
+#lp-members-sec {
+  display: none !important;
+}
+
 /* Mobile edge handles: hidden on desktop, shown only on mobile */
 .mobile-edge-handle {
   display: none;

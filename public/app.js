@@ -4235,7 +4235,7 @@ function openMobileDrawerSide(side) {
   if (backdrop) backdrop.classList.add('active');
 }
 
-// Inject mobile-only left (Odalar) & right (Oda Kişileri) edge handles
+// Inject mobile-only left (Odalar) & right (Oda Kişileri) edge handles + 3-line drawer quick menu
 window.addEventListener('DOMContentLoaded', () => {
   if (!document.getElementById('mobile-left-rooms-handle')) {
     const leftBtn = document.createElement('button');
@@ -4257,6 +4257,50 @@ window.addEventListener('DOMContentLoaded', () => {
     rightBtn.onclick = () => openMobileDrawerSide('right');
     document.body.appendChild(rightBtn);
   }
+
+  // Inject mobile-only quick menu inside .left-sidebar (Profil & Duvar, Canlı Okey, Çıkış)
+  const sidebar = document.querySelector('.left-sidebar');
+  if (sidebar && !document.getElementById('mobile-drawer-quick-menu')) {
+    const qm = document.createElement('div');
+    qm.id = 'mobile-drawer-quick-menu';
+    qm.className = 'mobile-drawer-quick-menu';
+    qm.innerHTML = `
+      <div class="mdqm-user-row">
+        <span id="mdqm-username">👤 Kullanıcı</span>
+        <button type="button" class="mdqm-close-btn" onclick="toggleMobileSidebar(false)">✕</button>
+      </div>
+      <div class="mdqm-btn-grid">
+        <button type="button" class="mdqm-btn mdqm-wall" onclick="toggleMobileSidebar(false); if(typeof openProfileWallModal==='function') openProfileWallModal(state.self?.id);">📱 Profil &amp; Duvar</button>
+        <button type="button" class="mdqm-btn mdqm-okey" onclick="toggleMobileSidebar(false); if(typeof openOkeyModal==='function') openOkeyModal();">🎲 Canlı Okey</button>
+        <button type="button" class="mdqm-btn mdqm-logout" onclick="toggleMobileSidebar(false); showLandingScreen();">🚪 Çıkış Yap</button>
+      </div>
+    `;
+    sidebar.insertBefore(qm, sidebar.firstChild);
+  }
+
+  // Keep mobile drawer username synced
+  const origRenderSelf = window.renderSelfHeader;
+  if (typeof origRenderSelf === 'function' && !window._mdqmPatched) {
+    window._mdqmPatched = true;
+    window.renderSelfHeader = function () {
+      origRenderSelf.apply(this, arguments);
+      const el = document.getElementById('mdqm-username');
+      if (el && state.self) {
+        el.textContent = `👤 ${state.self.username || 'Kullanıcı'}`;
+      }
+    };
+  }
+
+  // Hide side media icons while typing in mobile message input
+  const msgInput = document.getElementById('chat-message-input');
+  const bottomBar = document.querySelector('.chat-bottom-bar');
+  if (msgInput && bottomBar) {
+    msgInput.addEventListener('focus', () => bottomBar.classList.add('mobile-typing-active'));
+    msgInput.addEventListener('blur', () => {
+      setTimeout(() => bottomBar.classList.remove('mobile-typing-active'), 150);
+    });
+  }
+
   updateMobileEdgeHandlesVisibility();
 });
 

@@ -6171,8 +6171,9 @@ button, input, select {
   display: none !important;
 }
 
-/* Mobile edge handles: hidden on desktop, shown only on mobile */
-.mobile-edge-handle {
+/* Mobile edge handles & mobile drawer quick menu: hidden on desktop, shown only on mobile */
+.mobile-edge-handle,
+.mobile-drawer-quick-menu {
   display: none;
 }
 
@@ -6251,12 +6252,137 @@ button, input, select {
     max-width: 100% !important;
   }
 
+  /* Hide desktop top bar action buttons on mobile (moved inside 3-line menu) */
   .top-wall-btn,
   .top-okey-btn,
-  .top-logout-btn {
-    padding: 5px 8px !important;
-    font-size: 11px !important;
-    white-space: nowrap !important;
+  .top-logout-btn,
+  .header-dropdown-wrap,
+  .header-self-profile {
+    display: none !important;
+  }
+
+  /* Mobile quick menu inside 3-line drawer */
+  .mobile-drawer-quick-menu {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-bottom: 1px solid #334155;
+    flex-shrink: 0;
+  }
+
+  .mdqm-user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mdqm-close-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mdqm-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .mdqm-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .mdqm-wall {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  }
+
+  .mdqm-okey {
+    background: linear-gradient(135deg, #15803d, #22c55e);
+  }
+
+  .mdqm-logout {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+  }
+
+  /* Hide quick emoji/GIF/heart/flower/coffee bar on mobile (all inside left smiley button) */
+  .chat-quick-emoji-gif-bar {
+    display: none !important;
+  }
+
+  /* Fit emoji/GIF/ASCII popover cleanly on mobile */
+  .emoji-popover {
+    position: fixed !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 58px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: 55vh !important;
+    z-index: 3000 !important;
+  }
+
+  /* Hide right-side media icons while typing so input box gets 100% width */
+  .chat-bottom-bar.mobile-typing-active .bottom-media-actions,
+  .chat-bottom-bar:focus-within .bottom-media-actions {
+    display: none !important;
+  }
+
+  /* Clean white chat speech bubbles on mobile (matches reference screenshot) */
+  .chat-messages-area {
+    padding: 8px 8px 12px 8px !important;
+  }
+
+  .msg-row {
+    align-items: flex-end !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .msg-row .msg-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+  }
+
+  .msg-row .msg-bubble,
+  .msg-row .msg-content-box {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #111827 !important;
+    border-radius: 12px 12px 12px 2px !important;
+    padding: 7px 10px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+    max-width: 82% !important;
+  }
+
+  .msg-row .msg-text {
+    color: #111827 !important;
+    font-size: 13.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .msg-row .msg-time {
+    color: #6b7280 !important;
+    font-size: 10.5px !important;
   }
 
   /* 1:1 Native Phone Messaging Bar on Mobile (Matches Reference Image) */

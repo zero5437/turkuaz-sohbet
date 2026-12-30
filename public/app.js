@@ -57,7 +57,23 @@ window.addEventListener('DOMContentLoaded', () => {
     if (raw) restoredSession = JSON.parse(raw);
   } catch (e) {}
 
-  if (restoredSession && restoredSession.userId) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const isOkeyPopup = urlParams.get('okey') === '1';
+  const popupUid = urlParams.get('uid');
+
+  if (isOkeyPopup && popupUid) {
+    socket.emit('user:login', {
+      mode: 'preset',
+      userId: popupUid,
+      roomId: 'tek-oturma-odasi',
+      isPreview: true,
+      tabId
+    });
+    hideLandingScreen();
+    setTimeout(() => {
+      if (typeof openOkeyModal === 'function') openOkeyModal();
+    }, 450);
+  } else if (restoredSession && restoredSession.userId) {
     socket.emit('user:login', {
       mode: restoredSession.mode || 'preset',
       userId: restoredSession.userId,
@@ -2582,9 +2598,50 @@ function openOkeyModal() {
   }
 }
 
-function closeOkeyModal() {
+function returnToVoiceChatFromOkey() {
+  const isOkeyPage = new URLSearchParams(window.location.search).get('okey') === '1';
+  if (isOkeyPage) {
+    window.close();
+    setTimeout(() => {
+      window.location.href = 'https://eysarsoft.com/turkuaz/sohbet';
+    }, 150);
+    return;
+  }
   document.getElementById('okey-modal-overlay')?.classList.add('hidden');
 }
+
+function closeOkeyModal() {
+  returnToVoiceChatFromOkey();
+}
+
+function showOkeyGameOverReturnBanner(winnerText) {
+  let banner = document.getElementById('okey-gameover-return-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'okey-gameover-return-banner';
+    banner.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(5,18,12,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    document.body.appendChild(banner);
+  }
+  banner.innerHTML = `
+    <div style="background:#0f172a;border:2px solid #22c55e;border-radius:18px;max-width:340px;width:100%;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
+      <div style="font-size:36px;margin-bottom:8px;">🏆</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:6px;">Oyun Bitti!</div>
+      <div style="font-size:13px;color:#86efac;margin-bottom:18px;">${escapeHtml(winnerText || 'Tebrikler! El tamamlandı.')}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" onclick="document.getElementById('okey-gameover-return-banner').style.display='none'; returnToVoiceChatFromOkey();" style="width:100%;padding:11px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#0d9488,#06b6d4);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">🎙️ Sesli Sohbete Geri Dön</button>
+        <button type="button" onclick="document.getElementById('okey-gameover-return-banner').style.display='none';" style="width:100%;padding:9px 14px;border:1px solid #334155;border-radius:10px;background:#1e293b;color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer;">🎲 Masada Kal / Yeni El</button>
+      </div>
+    </div>
+  `;
+  banner.style.display = 'flex';
+}
+
+socket.on('okey:round_finished', (info) => {
+  showOkeyGameOverReturnBanner(info?.winnerName ? `Kazanan: ${info.winnerName}` : 'El tamamlandı!');
+});
+socket.on('okey:game_over', (info) => {
+  showOkeyGameOverReturnBanner(info?.winnerName ? `Kazanan: ${info.winnerName}` : 'Oyun bitti!');
+});
 
 function showOkeyLobbyView(focusInput = false) {
   document.getElementById('okey-lobby-view')?.classList.remove('hidden');
@@ -4290,6 +4347,21 @@ function openMobileDrawerSide(side) {
   if (backdrop) backdrop.classList.add('active');
 }
 
+function openOkeyInNewWindow() {
+  // Desktop: keep normal in-page modal (no change on desktop)
+  if (window.innerWidth > 768) {
+    if (typeof openOkeyModal === 'function') openOkeyModal();
+    return;
+  }
+  // Mobile: open in a separate page/tab
+  const uid = state.self && state.self.id ? `&uid=${encodeURIComponent(state.self.id)}` : '';
+  const url = `${window.location.origin}/?okey=1${uid}`;
+  const win = window.open(url, '_blank');
+  if (!win) {
+    window.location.href = url;
+  }
+}
+
 // Inject mobile-only left (Odalar) & right (Oda Kişileri) edge handles + 3-line drawer quick menu
 window.addEventListener('DOMContentLoaded', () => {
   if (!document.getElementById('mobile-left-rooms-handle')) {
@@ -4326,7 +4398,7 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="mdqm-btn-grid">
         <button type="button" class="mdqm-btn mdqm-wall" onclick="toggleMobileSidebar(false); if(typeof openProfileWallModal==='function') openProfileWallModal(state.self?.id);">📱 Profil &amp; Duvar</button>
-        <button type="button" class="mdqm-btn mdqm-okey" onclick="toggleMobileSidebar(false); if(typeof openOkeyModal==='function') openOkeyModal();">🎲 Canlı Okey</button>
+        <button type="button" class="mdqm-btn mdqm-okey" onclick="toggleMobileSidebar(false); openOkeyInNewWindow();">🎲 Canlı Okey</button>
         <button type="button" class="mdqm-btn mdqm-sec" onclick="if(typeof switchSidebarTab==='function') switchSidebarTab('settings'); setTimeout(()=>{ document.getElementById('self-security-card')?.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);">🔒 Güvenlik / Şifre</button>
         <button type="button" class="mdqm-btn mdqm-logout" onclick="toggleMobileSidebar(false); showLandingScreen();">🚪 Çıkış Yap</button>
       </div>

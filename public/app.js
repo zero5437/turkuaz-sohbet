@@ -2562,6 +2562,32 @@ socket.on('okey:tables_list', (list) => {
   renderOkeyLobbyTables();
 });
 
+function playOkeyTurnChangeSound(isMyTurn) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window._okeyAudioCtx) window._okeyAudioCtx = new AudioCtx();
+    const ctx = window._okeyAudioCtx;
+    if (ctx.state === 'suspended') ctx.resume();
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = isMyTurn ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(isMyTurn ? 660 : 420, now);
+    if (isMyTurn) {
+      osc.frequency.setValueAtTime(880, now + 0.08);
+    }
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(isMyTurn ? 0.14 : 0.07, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + (isMyTurn ? 0.24 : 0.12));
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + (isMyTurn ? 0.25 : 0.13));
+  } catch (e) {}
+}
+
 socket.on('okey:table_state', (tableData) => {
   if (!tableData) return;
   // Update if we are viewing this table or if we just created/joined it
@@ -2571,9 +2597,29 @@ socket.on('okey:table_state', (tableData) => {
     myInTable
   ) {
     const prevStatus = okeyState.activeTable?.status;
+    const prevTurnSeat = okeyState.activeTable?.turnSeat;
     okeyState.activeTable = tableData;
+
+    // Hide "Boş Koltuklara Bot Oturt & Yeni El Başlat" button while game is actively playing
+    const botBtn = document.getElementById('btn-fill-bots-start');
+    if (botBtn) {
+      botBtn.style.display = tableData.status === 'playing' ? 'none' : '';
+    }
+
+    // Play distinct turn-change sound whenever turn advances
+    if (
+      tableData.status === 'playing' &&
+      prevTurnSeat !== undefined &&
+      prevTurnSeat !== tableData.turnSeat
+    ) {
+      playOkeyTurnChangeSound(tableData.turnSeat === tableData.mySeatIndex);
+    }
+
     if (prevStatus !== 'finished' && tableData.status === 'finished') {
       playOkeyWinSound();
+      if (tableData.winner) {
+        showOkeyGameOverReturnBanner(`Kazanan: ${tableData.winner}`);
+      }
     }
     syncHandWithIstakaSlots(tableData.myHand || []);
     if (!document.getElementById('okey-modal-overlay')?.classList.contains('hidden')) {
@@ -2751,12 +2797,37 @@ function inviteRoomToCurrentTable() {
   showToast('📢 Sohbet odasına masa davetiniz gönderildi!');
 }
 
+function showTreatEmojiOnAllSeats(emoji) {
+  document.querySelectorAll('#okey-table-view .okey-seat-box').forEach((seatEl) => {
+    const old = seatEl.querySelector('.okey-seat-treat-pop');
+    if (old) old.remove();
+    const badge = document.createElement('div');
+    badge.className = 'okey-seat-treat-pop';
+    badge.textContent = emoji;
+    badge.style.cssText = 'position:absolute;top:-16px;right:-10px;font-size:26px;line-height:1;background:rgba(15,23,42,0.85);border:2px solid #facc15;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.45);z-index:50;pointer-events:none;';
+    seatEl.appendChild(badge);
+    setTimeout(() => badge.remove(), 4000);
+  });
+}
+
+socket.on('okey:treat_fx', (payload) => {
+  if (!okeyState.activeTable || payload.tableId !== okeyState.activeTable.id) return;
+  showTreatEmojiOnAllSeats(payload.emoji || '🫖');
+});
+
 function sendTableTreat(treatText) {
   if (!okeyState.activeTable) return;
+  const emoji = treatText.includes('Kahve') ? '☕' : '🫖';
   socket.emit('okey:table_chat', {
     tableId: okeyState.activeTable.id,
     text: treatText
   });
+  socket.emit('okey:treat_fx', {
+    tableId: okeyState.activeTable.id,
+    emoji,
+    senderName: state.self?.username || 'Oyuncu'
+  });
+  showTreatEmojiOnAllSeats(emoji);
   showToast(treatText);
 }
 

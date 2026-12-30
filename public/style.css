@@ -6891,3 +6891,36 @@ button, input, select {
   flex: 1 1 auto !important;
   min-height: 0 !important;
 }
+
+/* Keep dragged Okey tile clearly visible above fullscreen Okey modal on mobile & desktop */
+.okey-drag-ghost {
+  position: fixed !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  opacity: 0.96 !important;
+  transform: translate(-50%, -50%) scale(1.18) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Remove text labels on top of discard tiles & ensure left discard is always clickable */
+.discard-zone .dz-label {
+  display: none !important;
+}
+
+.discard-zone.discard-from-left {
+  z-index: 45 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.discard-zone.discard-my-right {
+  z-index: 45 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.discard-zone.discard-from-top,
+.discard-zone.discard-from-right {
+  z-index: 15 !important;
+  pointer-events: none !important;
+}

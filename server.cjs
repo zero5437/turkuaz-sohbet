@@ -1990,6 +1990,81 @@ io.on('connection', (socket) => {
     io.emit('state:users', getAllUsers());
   });
 
+  // Member Security Settings (Email & Password Update)
+  socket.on('profile:security_update', (data = {}) => {
+    const user = activeSockets.get(socket.id);
+    if (!user) return;
+
+    if (user.rank === 'guest' || String(user.id || '').startsWith('guest-')) {
+      socket.emit('profile:security_result', {
+        ok: false,
+        message: '⚠️ Misafir hesapları şifre değiştiremez. Lütfen önce üye kaydı oluşturun.'
+      });
+      return;
+    }
+
+    const cleanEmail = String(data.email || '').trim();
+    const currentPassword = String(data.currentPassword || '').trim();
+    const newPassword = String(data.newPassword || '').trim();
+
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      socket.emit('profile:security_result', {
+        ok: false,
+        message: '⚠️ Geçersiz e-posta adresi formatı.'
+      });
+      return;
+    }
+
+    let record = null;
+    if (user.id === 'u-root') {
+      if (!db.rootProfile) db.rootProfile = { id: 'u-root', username: user.username, password: '123' };
+      record = db.rootProfile;
+    } else {
+      record = db.presetUsers.find(u => u.id === user.id);
+    }
+
+    if (!record) {
+      socket.emit('profile:security_result', {
+        ok: false,
+        message: '⚠️ Kayıtlı üye hesabı bulunamadı.'
+      });
+      return;
+    }
+
+    if (newPassword) {
+      const savedPass = record.password || '123';
+      if (currentPassword !== savedPass) {
+        socket.emit('profile:security_result', {
+          ok: false,
+          message: '❌ Mevcut şifreniz hatalı! Lütfen kontrol edip tekrar deneyin.'
+        });
+        return;
+      }
+      if (newPassword.length < 4) {
+        socket.emit('profile:security_result', {
+          ok: false,
+          message: '⚠️ Yeni şifre en az 4 karakter olmalıdır.'
+        });
+        return;
+      }
+      record.password = newPassword;
+    }
+
+    if (cleanEmail !== '') {
+      record.email = cleanEmail;
+      user.email = cleanEmail;
+    }
+
+    saveDB();
+    socket.emit('self:updated', user);
+    socket.emit('profile:security_result', {
+      ok: true,
+      message: newPassword
+        ? '✅ E-posta ve şifreniz başarıyla güncellendi!'
+        : '✅ E-posta adresiniz başarıyla güncellendi!'
+    });
+  });
+
   // Private Voice / Video Call Invite -> Accept / Reject
   socket.on('call:invite', ({ toUserId, mode }) => {
     const sender = activeSockets.get(socket.id);

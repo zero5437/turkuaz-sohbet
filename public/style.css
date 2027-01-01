@@ -7114,6 +7114,10 @@ button, input, select {
   opacity: 0.48 !important;
 }
 
+.bridge-perspective-brand .brand-radio-logo {
+  display: none !important;
+}
+
 @media (max-width: 768px) {
   .bridge-perspective-brand {
     width: 92vw !important;

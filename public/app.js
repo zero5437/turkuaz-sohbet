@@ -1678,6 +1678,11 @@ function openUserContextMenu(event, userId) {
   const target = state.users.find(u => u.id === userId) || (state.friendProfiles || []).find(u => u.id === userId);
   if (!target) return;
 
+  // On mobile, close the side drawer first so the user profile popup is NEVER behind it
+  if (window.innerWidth <= 768 && typeof toggleMobileSidebar === 'function') {
+    toggleMobileSidebar(false);
+  }
+
   state.selectedContextUser = target;
   const menu = document.getElementById('user-context-menu');
   document.getElementById('ucm-avatar').src = target.avatar;

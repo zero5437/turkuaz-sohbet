@@ -6422,10 +6422,15 @@ button, input, select {
     z-index: 3000 !important;
   }
 
-  /* Hide right-side media icons while typing so input box gets 100% width */
-  .chat-bottom-bar.mobile-typing-active .bottom-media-actions,
-  .chat-bottom-bar:focus-within .bottom-media-actions {
+  /* Hide right-side media icons while actively typing in input */
+  .chat-bottom-bar.mobile-typing-active .bottom-media-actions {
     display: none !important;
+  }
+
+  .chat-bottom-bar .bottom-media-actions,
+  .chat-bottom-bar .bottom-media-actions .round-media-btn {
+    pointer-events: auto !important;
+    z-index: 25 !important;
   }
 
   /* Clean white chat speech bubbles on mobile (matches reference screenshot) */

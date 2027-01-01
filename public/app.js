@@ -1221,24 +1221,36 @@ function nextRadioStation() {
   selectRadioStation(radioState.currentIndex + 1);
 }
 
+const TURKUAZ_LIVE_STREAM_URL = 'https://turkuazfm.ozelip.com/8026/stream';
+
 function toggleRadioStream() {
-  const player = document.getElementById('radio-audio-player');
-  const st = getCurrentStation();
+  let player = document.getElementById('radio-audio-player');
+  if (!player) {
+    player = document.createElement('audio');
+    player.id = 'radio-audio-player';
+    player.preload = 'none';
+    document.body.appendChild(player);
+  }
 
   state.isRadioPlaying = !state.isRadioPlaying;
 
   if (state.isRadioPlaying) {
     stopFallbackRadioSynth();
-    player.volume = radioState.isMuted ? 0 : radioState.volume;
-    player.src = st.url || state.settings.radioStreamUrl || 'https://streams.ilovemusic.de/iloveradio1.mp3';
-    player.play().catch(() => {
-      startFallbackRadioSynth(st.notes);
+    player.volume = radioState.isMuted ? 0 : (radioState.volume || 0.85);
+    player.src = `${TURKUAZ_LIVE_STREAM_URL}?t=${Date.now()}`;
+    player.load();
+    player.play().then(() => {
+      showToast('📻 TURKUAZ FM Canlı Radyo Yayını Başladı!');
+    }).catch(() => {
+      state.isRadioPlaying = false;
+      syncRadioPlayerUI();
+      showToast('⚠️ Radyo yayını başlatılamadı, lütfen tekrar tıklayın.');
     });
-    showToast(`📻 ${st.name} Canlı Radyo Yayını Başladı!`);
   } else {
     player.pause();
+    player.src = '';
     stopFallbackRadioSynth();
-    showToast(`🔇 Radyo Yayını Duraklatıldı.`);
+    showToast('🔇 TURKUAZ FM Radyo Yayını Duraklatıldı.');
   }
 
   syncRadioPlayerUI();

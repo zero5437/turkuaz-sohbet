@@ -1457,6 +1457,7 @@ app.get('/api/bootstrap', (req, res) => {
     ranks: db.ranks,
     rooms: db.rooms,
     users: getAllUsers(),
+    registeredUsers: db.presetUsers || [],
     bans: db.bans,
     logs: db.logs,
     wallPosts: db.wallPosts || [],

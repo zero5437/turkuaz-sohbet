@@ -7097,3 +7097,19 @@ button, input, select {
     top: 56px;
   }
 }
+
+/* ==================== MODERN TURKUAZ STUDIO CHAT WALLPAPER (HIGH READABILITY) ==================== */
+.bridge-photo-bg {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(20, 184, 166, 0.24) 0%, transparent 52%),
+    radial-gradient(ellipse at 82% 78%, rgba(6, 182, 212, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 50% 48%, rgba(15, 23, 42, 0.55) 0%, rgba(6, 11, 20, 0.9) 75%),
+    url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1600&auto=format&fit=crop&q=80') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: saturate(1.1) brightness(0.62) !important;
+}
+
+.bridge-perspective-brand {
+  opacity: 0.48 !important;
+}

@@ -2,7 +2,36 @@
    MOBİLDETEK / SESLİPANEL PRO — FRONTEND APPLICATION ENGINE
    ========================================================================== */
 
-const socket = io();
+const socket = io({
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1500
+});
+
+// Keep idle users visible in the room list & auto-rejoin if Socket.IO reconnects after idle
+let _hasInitialSocketConnected = false;
+socket.on('connect', () => {
+  if (!_hasInitialSocketConnected) {
+    _hasInitialSocketConnected = true;
+    return;
+  }
+  if (state.self && state.self.id) {
+    socket.emit('user:login', {
+      mode: state.self.rank === 'guest' ? 'guest' : 'preset',
+      userId: state.self.id,
+      username: state.self.username,
+      roomId: state.currentRoomId || state.self.roomId || 'tek-oturma-odasi',
+      isPreview: false,
+      tabId: typeof getOrCreateChatTabId === 'function' ? getOrCreateChatTabId() : ''
+    });
+  }
+});
+
+setInterval(() => {
+  if (socket.connected) {
+    socket.emit('user:keepalive');
+  }
+}, 25000);
 
 let state = {
   self: null,

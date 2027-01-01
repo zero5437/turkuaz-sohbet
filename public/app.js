@@ -1888,8 +1888,9 @@ function openPMModalWithUser(userId, autoStartCall = false) {
   dismissPMAlert(`pm-alert-${userId}`);
 
   renderActivePMMessages();
-  if (autoStartCall) {
-    startPrivateCallFromPM('video');
+  // Never auto-open camera/audio when opening PM window; only open when user clicks phone/video icon and peer accepts
+  if (state.activePrivateCallPeerId !== target.id) {
+    document.getElementById('pm-call-stage')?.classList.add('hidden');
   }
 }
 

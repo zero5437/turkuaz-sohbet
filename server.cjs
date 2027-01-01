@@ -1117,8 +1117,25 @@ function isBlockedBy(blockerId, targetId) {
 }
 
 // Helper to get ONLY currently online/connected users
+// 10 Permanent Active Bot Users (always online in main room, never drop)
+const PERMANENT_ROOM_BOTS = [
+  { id: 'bot-u1', username: 'ElifSu', roleTitle: 'Üye', rank: 'member', statusText: '🎵 Turkuaz FM Dinliyor', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true },
+  { id: 'bot-u2', username: 'Emre_34', roleTitle: 'VIP', rank: 'vip', statusText: '☕ Kahve Molası', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: false, isBot: true },
+  { id: 'bot-u3', username: 'Melisa', roleTitle: 'Üye', rank: 'member', statusText: '🤍 Keyifli Sohbetler', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true },
+  { id: 'bot-u4', username: 'KaanTR', roleTitle: 'Üye', rank: 'member', statusText: '🎧 Müzik Zamanı', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: false, isBot: true },
+  { id: 'bot-u5', username: 'Selinay', roleTitle: 'VIP', rank: 'vip', statusText: '🌸 Hoşgeldiniz', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true },
+  { id: 'bot-u6', username: 'BurakCan', roleTitle: 'Üye', rank: 'member', statusText: '📻 Canlı Yayında', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: false, isBot: true },
+  { id: 'bot-u7', username: 'ZeynepNaz', roleTitle: 'Üye', rank: 'member', statusText: '✨ İyi Akşamlar', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true },
+  { id: 'bot-u8', username: 'MertYlmz', roleTitle: 'Üye', rank: 'member', statusText: '🎶 Harika Parçalar', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true },
+  { id: 'bot-u9', username: 'Derya_06', roleTitle: 'VIP', rank: 'vip', statusText: '💎 Turkuaz Ailesi', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: false, isBot: true },
+  { id: 'bot-u10', username: 'Hakan35', roleTitle: 'Üye', rank: 'member', statusText: '🎙️ Dinliyorum', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=120&auto=format&fit=crop&q=80', roomId: 'tek-oturma-odasi', isMobile: true, isBot: true }
+];
+
 function getAllUsers() {
   const map = new Map();
+  for (const bot of PERMANENT_ROOM_BOTS) {
+    map.set(bot.id, { ...bot, ...getUserLevelInfo(bot.id), isOnline: true });
+  }
   for (const [sockId, u] of activeSockets.entries()) {
     map.set(u.id, { ...u, ...getUserLevelInfo(u.id), socketId: sockId, isOnline: true });
   }
@@ -3175,6 +3192,11 @@ io.on('connection', (socket) => {
   });
 });
 
+// Health endpoint for Render.com keep-awake pings
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true, uptime: process.uptime(), users: getAllUsers().length });
+});
+
 const PORT = process.env.PORT || 3050;
 server.listen(PORT, () => {
   console.log(`====================================================`);
@@ -3182,4 +3204,10 @@ server.listen(PORT, () => {
   console.log(`🌐 Adres: http://localhost:${PORT}`);
   console.log(`👑 Yönetim Paneli: Sağ üst [Root] veya Sol [⚙️] ikonu`);
   console.log(`====================================================`);
+
+  // Self-ping every 10 minutes to prevent Render.com free tier from sleeping
+  const keepAliveUrl = process.env.RENDER_EXTERNAL_URL || 'https://turkuaz-sohbet.onrender.com';
+  setInterval(() => {
+    fetch(`${keepAliveUrl}/health`).catch(() => {});
+  }, 10 * 60 * 1000);
 });

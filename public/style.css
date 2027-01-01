@@ -6165,6 +6165,14 @@ button, input, select {
   background: linear-gradient(90deg, #0f766e, #d97706) !important;
 }
 
+/* Completely hide Okey buttons & modal everywhere */
+.top-okey-direct-btn,
+.top-okey-btn,
+#okey-modal-overlay,
+.mdqm-okey {
+  display: none !important;
+}
+
 /* ==================== VIDEO-STYLE CLASSIC OKEY TABLE THEME ==================== */
 .okey-modal-overlay {
   background: rgba(5, 18, 12, 0.88) !important;

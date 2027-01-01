@@ -825,6 +825,7 @@ function appendSingleMessageToDOM(msg) {
     `;
   }
 
+  const msgColorStyle = msg.chatColor ? ` style="color:${escapeHtml(msg.chatColor)};font-weight:700;"` : '';
   // If message has a Reply Quote block (like ~AyliN~ quoting -'MeCZuP. in screenshot)
   if (msg.replyTo) {
     div.innerHTML = `
@@ -843,7 +844,7 @@ function appendSingleMessageToDOM(msg) {
         </div>
       </div>
       <div class="bubble-inline-row">
-        <span class="bubble-text">${escapeHtml(msg.text)}</span>
+        <span class="bubble-text"${msgColorStyle}>${escapeHtml(msg.text)}</span>
         ${stickerHtml}
         <span class="bubble-time">${escapeHtml(msg.time || '22:03')}</span>
       </div>
@@ -855,7 +856,7 @@ function appendSingleMessageToDOM(msg) {
       ${hoverTools}
       <div class="bubble-inline-row">
         <span class="bubble-author" onclick="openUserContextByName('${escapeHtml(msg.username)}')">${escapeHtml(msg.username)}:</span>
-        <span class="bubble-text">${escapeHtml(msg.text)}</span>
+        <span class="bubble-text"${msgColorStyle}>${escapeHtml(msg.text)}</span>
         ${stickerHtml}
         <span class="bubble-time">${escapeHtml(msg.time || '22:03')}</span>
       </div>
@@ -2681,6 +2682,8 @@ function populateAdminUserForm(userId) {
   document.getElementById('adm-u-id').value = u.id;
   document.getElementById('adm-u-username').value = u.username;
   document.getElementById('adm-u-rank').value = u.rank || 'member';
+  const colorSel = document.getElementById('adm-u-chatColor');
+  if (colorSel) colorSel.value = u.chatColor || '';
   document.getElementById('adm-u-status').value = u.statusText || '';
   document.getElementById('adm-u-avatar').value = u.avatar || '';
   document.getElementById('adm-u-hand').checked = Boolean(u.handRaised);
@@ -2695,6 +2698,7 @@ async function saveAdminUser(e) {
     id: document.getElementById('adm-u-id').value || null,
     username: document.getElementById('adm-u-username').value.trim(),
     rank: document.getElementById('adm-u-rank').value,
+    chatColor: document.getElementById('adm-u-chatColor')?.value || '',
     statusText: document.getElementById('adm-u-status').value.trim(),
     avatar: document.getElementById('adm-u-avatar').value.trim(),
     handRaised: document.getElementById('adm-u-hand').checked,

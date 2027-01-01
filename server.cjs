@@ -9,7 +9,9 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: { origin: '*' },
-  maxHttpBufferSize: 1e7 // 10MB for image/sticker uploads
+  maxHttpBufferSize: 1e7, // 10MB for image/sticker uploads
+  pingInterval: 25000,
+  pingTimeout: 120000
 });
 
 app.use(cors());
@@ -3123,6 +3125,10 @@ io.on('connection', (socket) => {
       emitFriendStateToUser(targetUserId);
       socket.emit('toast:info', `🚫 ${target ? target.username : 'Kullanıcı'} engellendi. Mesajları artık size görünmeyecek.`);
     }
+  });
+
+  socket.on('user:keepalive', () => {
+    // Keep idle users connected through Render proxy
   });
 
   socket.on('disconnect', () => {

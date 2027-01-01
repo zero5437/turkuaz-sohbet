@@ -7118,6 +7118,40 @@ button, input, select {
   display: none !important;
 }
 
+/* Hide top media device warning banner in chat */
+#media-warning-banner,
+.media-warning-banner {
+  display: none !important;
+}
+
+/* Colorful animated gradient font for top room title & subtitle */
+@keyframes turkuazTextFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#header-room-title {
+  background: linear-gradient(90deg, #06b6d4, #0d9488, #8b5cf6, #ec4899, #06b6d4) !important;
+  background-size: 260% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.5px !important;
+  animation: turkuazTextFlow 5s ease infinite !important;
+}
+
+#header-room-subtitle {
+  background: linear-gradient(90deg, #0284c7, #14b8a6, #6366f1, #0284c7) !important;
+  background-size: 220% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 700 !important;
+  animation: turkuazTextFlow 6s ease infinite !important;
+}
+
 @media (max-width: 768px) {
   .bridge-perspective-brand {
     width: 92vw !important;

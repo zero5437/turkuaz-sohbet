@@ -1497,8 +1497,38 @@ function playFriendRequestChime() {
 function applyFriendState(fState) {
   if (!fState) return;
   const prevCount = (state.incomingFriendRequests || []).length;
-  state.friends = new Set(fState.friends || []);
-  state.friendProfiles = fState.friendProfiles || state.friendProfiles || [];
+  const incomingFriends = fState.friends || [];
+  const incomingProfiles = fState.friendProfiles || [];
+
+  // Persist friends in localStorage per user so friends are NEVER lost on logout or Render restart
+  const selfId = state.self?.id;
+  if (selfId && !String(selfId).startsWith('guest-')) {
+    const key = `turkuaz_friends_v1_${selfId}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{"friends":[],"profiles":[]}');
+      const mergedIds = Array.from(new Set([...(saved.friends || []), ...incomingFriends]));
+      const profMap = new Map();
+      (saved.profiles || []).forEach(p => { if (p && p.id) profMap.set(p.id, p); });
+      incomingProfiles.forEach(p => { if (p && p.id) profMap.set(p.id, p); });
+      const mergedProfiles = mergedIds.map(id => profMap.get(id)).filter(Boolean);
+
+      // If we had locally saved friends that server lost (e.g. after Render restart), restore them to server
+      if (mergedIds.length > incomingFriends.length) {
+        socket.emit('friend:sync_local', { friends: mergedIds, profiles: mergedProfiles });
+      }
+
+      localStorage.setItem(key, JSON.stringify({ friends: mergedIds, profiles: mergedProfiles }));
+      state.friends = new Set(mergedIds);
+      state.friendProfiles = mergedProfiles;
+    } catch (e) {
+      state.friends = new Set(incomingFriends);
+      state.friendProfiles = incomingProfiles;
+    }
+  } else {
+    state.friends = new Set(incomingFriends);
+    state.friendProfiles = incomingProfiles;
+  }
+
   state.allFriendships = fState.allFriendships || state.allFriendships || [];
   state.incomingFriendRequests = fState.incomingRequests || [];
   state.outgoingFriendRequests = new Set(fState.outgoingRequests || []);

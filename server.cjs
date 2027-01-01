@@ -2886,14 +2886,29 @@ io.on('connection', (socket) => {
   }
 
   function findAnyUserProfileById(uid) {
+    if (!db.friendProfilesCache) db.friendProfilesCache = {};
     for (const u of activeSockets.values()) {
-      if (u.id === uid) return { ...u, ...getUserLevelInfo(uid), isOnline: true };
+      if (u.id === uid) {
+        const prof = { ...u, ...getUserLevelInfo(uid), isOnline: true };
+        db.friendProfilesCache[uid] = {
+          id: u.id,
+          username: u.username,
+          avatar: u.avatar,
+          rank: u.rank || 'member',
+          roleTitle: u.roleTitle || 'Üye',
+          statusText: u.statusText || ''
+        };
+        return prof;
+      }
     }
     if (uid === 'u-root' && db.rootProfile) {
       return { ...db.rootProfile, ...getUserLevelInfo(uid), isOnline: false };
     }
     const preset = (db.presetUsers || []).find(u => u.id === uid);
     if (preset) return { ...preset, ...getUserLevelInfo(uid), isOnline: false };
+    if (db.friendProfilesCache[uid]) {
+      return { ...db.friendProfilesCache[uid], ...getUserLevelInfo(uid), isOnline: false };
+    }
     return null;
   }
 
@@ -2922,6 +2937,29 @@ io.on('connection', (socket) => {
       }
     }
   }
+
+  socket.on('friend:sync_local', ({ friends = [], profiles = [] } = {}) => {
+    const user = activeSockets.get(socket.id);
+    if (!user || !Array.isArray(friends)) return;
+    ensureFriendDB();
+    if (!db.friendProfilesCache) db.friendProfilesCache = {};
+    profiles.forEach((p) => {
+      if (p && p.id && !db.friendProfilesCache[p.id]) {
+        db.friendProfilesCache[p.id] = p;
+      }
+    });
+    let changed = false;
+    friends.forEach((fid) => {
+      if (!fid || fid === user.id) return;
+      if (!areUsersFriends(user.id, fid)) {
+        db.friendships.push({ a: user.id, b: fid, since: new Date().toISOString() });
+        changed = true;
+      }
+    });
+    if (changed) {
+      saveDB();
+    }
+  });
 
   socket.on('friend:request', ({ targetUserId }) => {
     const user = activeSockets.get(socket.id);
@@ -3090,7 +3128,24 @@ io.on('connection', (socket) => {
     const user = activeSockets.get(socket.id);
     activeSockets.delete(socket.id);
     if (user) {
+      // Cache friend profile so offline friends NEVER disappear from friends list
+      if (!db.friendProfilesCache) db.friendProfilesCache = {};
+      db.friendProfilesCache[user.id] = {
+        id: user.id,
+        username: user.username,
+        avatar: user.avatar,
+        rank: user.rank || 'member',
+        roleTitle: user.roleTitle || 'Üye',
+        statusText: user.statusText || ''
+      };
+      saveDB();
       io.emit('state:users', getAllUsers());
+      // Refresh friend state for any online friends of the disconnected user
+      ensureFriendDB();
+      db.friendships.forEach((f) => {
+        if (f.a === user.id) emitFriendStateToUser(f.b);
+        else if (f.b === user.id) emitFriendStateToUser(f.a);
+      });
     }
   });
 });

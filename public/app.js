@@ -2546,6 +2546,7 @@ function renderAdminPanelData() {
             <div>
               <strong>${escapeHtml(u.username)} ${onlineIds.has(u.id) ? '<span style="color:#10b981;font-size:10px;">● Çevrimiçi</span>' : '<span style="color:#94a3b8;font-size:10px;">○ Çevrimdışı</span>'}</strong>
               <div style="font-size:11px;color:#64748b;">${escapeHtml(u.roleTitle || u.rank || 'Üye')} • ${escapeHtml(u.statusText || '')}</div>
+              <div style="font-size:10.5px;color:#0284c7;font-weight:700;margin-top:2px;">🌐 IP: ${escapeHtml(u.realIp || u.lastIp || 'Henüz giriş yapmadı')}</div>
             </div>
           </div>
           <div class="adm-row-btns">

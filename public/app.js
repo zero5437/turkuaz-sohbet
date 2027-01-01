@@ -20,6 +20,7 @@ let state = {
   replyToMsg: null,
   selectedContextUser: null,
   activePMTarget: null,
+  openPMUsers: {}, // userId -> { id, username, avatar, unread }
   pmHistory: {}, // userId -> array of pm objects
   unreadPMCount: 0,
   slowModeRemaining: 1, // starts with "1 saniye..." like screenshot, then becomes ready or counts down 8s for guests
@@ -312,6 +313,18 @@ socket.on('pm:message', (pmObj) => {
 
   if (state.activePMTarget && state.activePMTarget.id === otherId) {
     renderActivePMMessages();
+  } else {
+    // Keep EVERY incoming PM sender as a separate pill in the right-side multi-PM dock!
+    if (!state.openPMUsers) state.openPMUsers = {};
+    const existing = state.openPMUsers[otherId] || {
+      id: otherId,
+      username: pmObj.fromId === otherId ? pmObj.fromName : pmObj.toName,
+      avatar: pmObj.fromAvatar || '',
+      unread: 0
+    };
+    existing.unread = (existing.unread || 0) + 1;
+    state.openPMUsers[otherId] = existing;
+    renderPMMultiDock();
   }
 
   if (pmObj.fromId !== state.self?.id) {
@@ -1859,6 +1872,47 @@ function toggleMinimizePMModal(forceMin) {
   }
 }
 
+function renderPMMultiDock() {
+  let dock = document.getElementById('pm-multi-dock');
+  if (!dock) {
+    dock = document.createElement('div');
+    dock.id = 'pm-multi-dock';
+    dock.className = 'pm-multi-dock';
+    document.body.appendChild(dock);
+  }
+  const entries = Object.values(state.openPMUsers || {});
+  if (entries.length === 0) {
+    dock.innerHTML = '';
+    dock.style.display = 'none';
+    return;
+  }
+  dock.style.display = 'flex';
+  dock.innerHTML = entries
+    .map((u) => {
+      const isActive = state.activePMTarget && state.activePMTarget.id === u.id;
+      const badge = u.unread > 0 ? `<span class="pmd-badge">${u.unread}</span>` : '';
+      return `
+        <div class="pmd-pill ${isActive ? 'active' : ''} ${u.unread > 0 ? 'has-unread' : ''}" onclick="openPMModalWithUser('${escapeHtml(u.id)}', false)">
+          <img src="${escapeHtml(u.avatar || '')}" alt="" />
+          <span class="pmd-name">${escapeHtml(u.username || 'Üye')}</span>
+          ${badge}
+          <button type="button" class="pmd-close" onclick="event.stopPropagation(); closePMThreadTab('${escapeHtml(u.id)}')" title="Kapat">×</button>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function closePMThreadTab(userId) {
+  if (state.openPMUsers && state.openPMUsers[userId]) {
+    delete state.openPMUsers[userId];
+  }
+  if (state.activePMTarget && state.activePMTarget.id === userId) {
+    closePMModal();
+  }
+  renderPMMultiDock();
+}
+
 function openPMModalWithUser(userId, autoStartCall = false) {
   let target =
     state.users.find(u => u.id === userId) ||
@@ -1877,6 +1931,14 @@ function openPMModalWithUser(userId, autoStartCall = false) {
   }
   if (!target) return;
   state.activePMTarget = target;
+  if (!state.openPMUsers) state.openPMUsers = {};
+  state.openPMUsers[target.id] = {
+    id: target.id,
+    username: target.username,
+    avatar: target.avatar,
+    unread: 0
+  };
+  renderPMMultiDock();
 
   document.getElementById('pm-target-avatar').src = target.avatar;
   document.getElementById('pm-target-name').textContent = target.username;

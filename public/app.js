@@ -4474,6 +4474,7 @@ function hideLandingScreen() {
 
 function showLandingScreen() {
   try { sessionStorage.removeItem('turkuaz_chat_session'); } catch (e) {}
+  document.documentElement.classList.remove('has-chat-session');
   document.getElementById('landing-screen')?.classList.remove('hidden');
   toggleMobileSidebar(false);
   updateMobileEdgeHandlesVisibility();

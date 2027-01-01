@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=20261126_5" />
+  <script>
+    try {
+      if (sessionStorage.getItem('turkuaz_chat_session')) {
+        document.documentElement.classList.add('has-chat-session');
+      }
+    } catch (e) {}
+  </script>
+  <style>html.has-chat-session #landing-screen { display: none !important; }</style>
 </head>
 <body>
   <!-- TOAST NOTIFICATIONS -->
@@ -1069,6 +1077,20 @@
                     <option value="vip">VIP Üye (16 Mor Yıldız ✪)</option>
                     <option value="member">Kayıtlı Üye (1 Siyah Yıldız ★)</option>
                     <option value="guest">Misafir (Yıldızsız)</option>
+                  </select>
+
+                  <label>🎨 Sohbet Yazı Rengi (Üyeler &amp; Yetkililer):</label>
+                  <select id="adm-u-chatColor">
+                    <option value="">Varsayılan (Siyah)</option>
+                    <option value="#dc2626">🔴 Kırmızı</option>
+                    <option value="#2563eb">🔵 Mavi</option>
+                    <option value="#059669">🟢 Zümrüt Yeşil</option>
+                    <option value="#7c3aed">🟣 Mor</option>
+                    <option value="#db2777">🩷 Pembe</option>
+                    <option value="#ea580c">🟠 Turuncu</option>
+                    <option value="#0891b2">🩵 Turkuaz</option>
+                    <option value="#b45309">🟡 Altın / Kehribar</option>
+                    <option value="#9f1239">🟤 Bordo</option>
                   </select>
 
                   <label>Durum Yazısı (Alt Satır):</label>

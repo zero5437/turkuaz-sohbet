@@ -1331,6 +1331,7 @@ app.post('/api/auth/register', (req, res) => {
   };
 
   db.presetUsers.unshift(newUser);
+  io.emit('state:registered_users', db.presetUsers);
 
   if (!db.userBios) db.userBios = {};
   db.userBios[newUserId] = {

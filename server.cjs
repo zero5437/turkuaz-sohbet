@@ -1322,6 +1322,7 @@ app.post('/api/auth/register', (req, res) => {
     statusText: (statusText || '').trim() || '🤍 TURKUAZ FM Kayıtlı Üyesi',
     avatar: (avatar || '').trim() || defaultAv,
     roomId: roomId || 'tek-oturma-odasi',
+    lastIp: getRealClientIp(req),
     handRaised: true,
     onAir: false,
     onMicQueue: false,
@@ -1669,6 +1670,10 @@ io.on('connection', (socket) => {
         const found = db.presetUsers.find(u => u.id === payload.userId);
         if (found) {
           if (payload.roomId) found.roomId = payload.roomId;
+          if (socketIp) {
+            found.lastIp = socketIp;
+            saveDB();
+          }
           userObj = { ...found, socketId: socket.id, realIp: socketIp, isPreview };
         }
       }

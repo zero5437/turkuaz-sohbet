@@ -7113,3 +7113,44 @@ button, input, select {
 .bridge-perspective-brand {
   opacity: 0.48 !important;
 }
+
+@media (max-width: 768px) {
+  .bridge-perspective-brand {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    left: 50% !important;
+    top: 46% !important;
+    transform: translate(-50%, -50%) !important;
+    padding: 0 8px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .bridge-perspective-brand .brand-main-domain {
+    font-size: 28px !important;
+    letter-spacing: 1px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+
+  .bridge-perspective-brand .brand-slogan-ribbon {
+    max-width: 100% !important;
+    padding: 5px 12px !important;
+    margin: 8px auto !important;
+    transform: none !important;
+  }
+
+  .bridge-perspective-brand .brand-slogan-ribbon span {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    display: block !important;
+  }
+
+  .bridge-perspective-brand .brand-subdomains {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    white-space: normal !important;
+    margin-top: 6px !important;
+  }
+}

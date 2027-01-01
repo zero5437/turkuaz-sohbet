@@ -2717,6 +2717,10 @@ socket.on('okey:table_state', (tableData) => {
 });
 
 function openOkeyModal() {
+  return;
+}
+
+function _disabledOpenOkeyModal() {
   document.getElementById('okey-modal-overlay')?.classList.remove('hidden');
   socket.emit('okey:get_tables');
   const createNameInput = document.getElementById('okey-create-name');
@@ -4532,6 +4536,10 @@ function openMobileDrawerSide(side) {
 }
 
 function openOkeyInNewWindow() {
+  return;
+}
+
+function _disabledOpenOkeyInNewWindow() {
   // Desktop: keep normal in-page modal (no change on desktop)
   if (window.innerWidth > 768) {
     if (typeof openOkeyModal === 'function') openOkeyModal();

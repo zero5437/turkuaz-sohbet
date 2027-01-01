@@ -176,6 +176,7 @@ socket.on('auth:success', (payload) => {
   fetch('/api/bootstrap')
     .then(r => r.json())
     .then(data => {
+      state.registeredUsers = data.registeredUsers || [];
       state.bans = data.bans || [];
       state.logs = data.logs || [];
       renderAdminPanelData();
@@ -2480,17 +2481,27 @@ function renderAdminPanelData() {
   setVal('adm-guestRestrictionText', s.guestRestrictionText);
   setVal('adm-badWords', (s.badWords || []).join(', '));
 
-  // Users Table in Admin
+  // Users Table in Admin (show ALL registered members + currently online users)
   const usersWrap = document.getElementById('adm-users-table-wrap');
   if (usersWrap) {
-    usersWrap.innerHTML = state.users
+    const onlineIds = new Set((state.users || []).map(u => u.id));
+    const allMap = new Map();
+    (state.registeredUsers || []).forEach(u => {
+      if (u && u.id) allMap.set(u.id, u);
+    });
+    (state.users || []).forEach(u => {
+      if (u && u.id) allMap.set(u.id, u);
+    });
+    const combinedUsers = Array.from(allMap.values());
+
+    usersWrap.innerHTML = combinedUsers
       .map(u => `
         <div class="adm-row-item">
           <div class="adm-row-left">
-            <img src="${escapeHtml(u.avatar)}" alt="" />
+            <img src="${escapeHtml(u.avatar || '')}" alt="" />
             <div>
-              <strong>${escapeHtml(u.username)}</strong>
-              <div style="font-size:11px;color:#64748b;">${escapeHtml(u.roleTitle || u.rank)} • ${escapeHtml(u.statusText || '')}</div>
+              <strong>${escapeHtml(u.username)} ${onlineIds.has(u.id) ? '<span style="color:#10b981;font-size:10px;">● Çevrimiçi</span>' : '<span style="color:#94a3b8;font-size:10px;">○ Çevrimdışı</span>'}</strong>
+              <div style="font-size:11px;color:#64748b;">${escapeHtml(u.roleTitle || u.rank || 'Üye')} • ${escapeHtml(u.statusText || '')}</div>
             </div>
           </div>
           <div class="adm-row-btns">
@@ -2620,7 +2631,9 @@ async function saveSecuritySettings() {
 }
 
 function populateAdminUserForm(userId) {
-  const u = state.users.find(x => x.id === userId);
+  const u =
+    (state.users || []).find(x => x.id === userId) ||
+    (state.registeredUsers || []).find(x => x.id === userId);
   if (!u) return;
   document.getElementById('adm-u-id').value = u.id;
   document.getElementById('adm-u-username').value = u.username;

@@ -269,6 +269,11 @@ socket.on('state:users', (newUsers) => {
   renderLandingPageData();
 });
 
+socket.on('state:registered_users', (regUsers) => {
+  state.registeredUsers = regUsers || [];
+  renderAdminPanelData();
+});
+
 socket.on('room:joined', ({ room, messages, speakers }) => {
   state.currentRoomId = room.id;
   try {
@@ -2455,6 +2460,15 @@ function openAdminModal(tab = 'dashboard') {
   document.getElementById('admin-modal-overlay')?.classList.remove('hidden');
   switchAdminTab(tab);
   renderAdminPanelData();
+  fetch('/api/bootstrap')
+    .then(r => r.json())
+    .then(data => {
+      state.registeredUsers = data.registeredUsers || [];
+      state.bans = data.bans || [];
+      state.logs = data.logs || [];
+      renderAdminPanelData();
+    })
+    .catch(() => {});
 }
 
 function closeAdminModal() {

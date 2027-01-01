@@ -1545,10 +1545,19 @@ app.delete('/api/admin/rooms/:id', (req, res) => {
 });
 
 app.post('/api/admin/users', (req, res) => {
-  const { id, username, rank, statusText, avatar, handRaised, onAir, onMicQueue, camOn, micMuted } = req.body;
+  const { id, username, rank, statusText, avatar, chatColor, handRaised, onAir, onMicQueue, camOn, micMuted } = req.body;
   const rankObj = db.ranks[rank] || db.ranks.member;
 
   if (id) {
+    if (id === 'u-root' && db.rootProfile) {
+      db.rootProfile = {
+        ...db.rootProfile,
+        username: username || db.rootProfile.username,
+        statusText: statusText !== undefined ? statusText : db.rootProfile.statusText,
+        avatar: avatar || db.rootProfile.avatar,
+        chatColor: chatColor !== undefined ? chatColor : (db.rootProfile.chatColor || '')
+      };
+    }
     const pIdx = db.presetUsers.findIndex(u => u.id === id);
     if (pIdx !== -1) {
       db.presetUsers[pIdx] = {
@@ -1558,6 +1567,7 @@ app.post('/api/admin/users', (req, res) => {
         roleTitle: rankObj.name,
         statusText: statusText !== undefined ? statusText : db.presetUsers[pIdx].statusText,
         avatar: avatar || db.presetUsers[pIdx].avatar,
+        chatColor: chatColor !== undefined ? chatColor : (db.presetUsers[pIdx].chatColor || ''),
         handRaised: handRaised !== undefined ? Boolean(handRaised) : db.presetUsers[pIdx].handRaised,
         onAir: onAir !== undefined ? Boolean(onAir) : db.presetUsers[pIdx].onAir,
         onMicQueue: onMicQueue !== undefined ? Boolean(onMicQueue) : db.presetUsers[pIdx].onMicQueue,
@@ -1572,6 +1582,7 @@ app.post('/api/admin/users', (req, res) => {
         sUser.roleTitle = rankObj.name;
         if (statusText !== undefined) sUser.statusText = statusText;
         if (avatar) sUser.avatar = avatar;
+        if (chatColor !== undefined) sUser.chatColor = chatColor;
         if (handRaised !== undefined) sUser.handRaised = Boolean(handRaised);
         if (onAir !== undefined) sUser.onAir = Boolean(onAir);
         if (onMicQueue !== undefined) sUser.onMicQueue = Boolean(onMicQueue);
@@ -1850,6 +1861,7 @@ io.on('connection', (socket) => {
       sticker: payload.sticker || null,
       image: payload.image || null,
       replyTo: payload.replyTo || null,
+      chatColor: user.chatColor || '',
       time: `${hh}:${mm}`,
       fullDate: `19 Kasım 2026 / ${hh}:${mm}:${ss}`
     };

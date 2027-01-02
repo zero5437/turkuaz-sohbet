@@ -8,6 +8,21 @@ const socket = io({
   reconnectionDelay: 1500
 });
 
+// Automatically attach x-admin-token header to all /api/admin/* requests
+(function () {
+  const _origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init = {}) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (url.startsWith('/api/admin')) {
+      const token = sessionStorage.getItem('turkuaz_admin_token') || '';
+      const headers = new Headers(init.headers || {});
+      if (token) headers.set('x-admin-token', token);
+      init = { ...init, headers };
+    }
+    return _origFetch(input, init);
+  };
+})();
+
 // Keep idle users visible in the room list & auto-rejoin if Socket.IO reconnects after idle
 let _hasInitialSocketConnected = false;
 socket.on('connect', () => {
@@ -4547,6 +4562,11 @@ async function handleLandingMemberLogin(e) {
     state.slowModeTimer = null;
 
     try {
+      if (data.adminToken) {
+        sessionStorage.setItem('turkuaz_admin_token', data.adminToken);
+      } else {
+        sessionStorage.removeItem('turkuaz_admin_token');
+      }
       sessionStorage.setItem('turkuaz_chat_session', JSON.stringify({
         mode: 'preset',
         userId: data.user.id,
@@ -4615,6 +4635,11 @@ async function handleLandingMemberRegister(e) {
     state.slowModeTimer = null;
 
     try {
+      if (data.adminToken) {
+        sessionStorage.setItem('turkuaz_admin_token', data.adminToken);
+      } else {
+        sessionStorage.removeItem('turkuaz_admin_token');
+      }
       sessionStorage.setItem('turkuaz_chat_session', JSON.stringify({
         mode: 'preset',
         userId: data.user.id,

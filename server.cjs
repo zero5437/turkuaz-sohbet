@@ -4,6 +4,9 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+const adminTokens = new Set();
 
 const app = express();
 const server = http.createServer(app);
@@ -1438,14 +1441,18 @@ app.post('/api/auth/login', (req, res) => {
     password: '123'
   };
 
-  const rootPass = rootProfile.password || '123';
+  const rootPass = (rootProfile.password && rootProfile.password !== '123')
+    ? rootProfile.password
+    : 'turkuazfm_3554';
   if (
     (cleanName.toLowerCase() === 'root' ||
       cleanName.toLowerCase() === (rootProfile.username || 'zero').toLowerCase()) &&
-    (cleanPass === rootPass || cleanPass === '123' || cleanPass === 'admin123')
+    cleanPass === rootPass
   ) {
     if (roomId) rootProfile.roomId = roomId;
-    return res.json({ ok: true, user: rootProfile });
+    const adminToken = crypto.randomBytes(24).toString('hex');
+    adminTokens.add(adminToken);
+    return res.json({ ok: true, user: rootProfile, adminToken });
   }
 
   // Check registered / preset users
@@ -1469,7 +1476,22 @@ app.post('/api/auth/login', (req, res) => {
 
   if (roomId) found.roomId = roomId;
   saveDB();
-  return res.json({ ok: true, user: found });
+  const isStaffUser = ['root', 'owner', 'superadmin', 'operator', 'dj'].includes((found.rank || '').toLowerCase());
+  let adminToken = null;
+  if (isStaffUser) {
+    adminToken = crypto.randomBytes(24).toString('hex');
+    adminTokens.add(adminToken);
+  }
+  return res.json({ ok: true, user: found, adminToken });
+});
+
+// Protect all /api/admin/* endpoints with admin session token
+app.use('/api/admin', (req, res, next) => {
+  const token = String(req.headers['x-admin-token'] || '').trim();
+  if (!token || !adminTokens.has(token)) {
+    return res.status(401).json({ error: '🔒 Yetkisiz erişim! Yönetici oturumu gerekli.' });
+  }
+  next();
 });
 
 app.get('/api/bootstrap', (req, res) => {
